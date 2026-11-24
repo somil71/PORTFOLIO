@@ -3,7 +3,7 @@
 import React, { useState, useCallback } from 'react';
 import LiquidDistortionCanvas from '../components/LiquidDistortionCanvas';
 import AvantGardeNav from '../components/AvantGardeNav';
-import EditorialHero from '../components/EditorialHero';
+import SystemsArsenalHero from '../components/SystemsArsenalHero';
 import EditorialReceipts from '../components/EditorialReceipts';
 import EditorialRooms from '../components/EditorialRooms';
 import { RaftTapeCluster } from '../lib/consensus-engine';
@@ -36,13 +36,13 @@ export default function HomePage() {
       {/* Avant-Garde Minimalist Navigation */}
       <AvantGardeNav term={leader?.term ?? 1} activeCount={activeCount} />
 
-      {/* Monumental Kinetic Hero & 5-Channel Replicated Log Stream */}
-      <EditorialHero cluster={cluster} onUpdate={handleClusterUpdate} />
+      {/* 3D WebGL Holographic Cluster & Technical Mastery Arsenal */}
+      <SystemsArsenalHero cluster={cluster} onClusterUpdate={handleClusterUpdate} />
 
-      {/* Typographic Index of Verified Receipts (Zero Card Boxes) */}
+      {/* Typographic Index of Verified Receipts */}
       <EditorialReceipts />
 
-      {/* Seven Rooms Editorial Spreads */}
+      {/* Interactive Technical Workbenches: etcd bug replay, x86-64 emulator, raster compiler */}
       <EditorialRooms />
 
       {/* Razor-sharp Minimalist Footer */}

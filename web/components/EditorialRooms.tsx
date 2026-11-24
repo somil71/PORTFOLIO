@@ -1,6 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import CrucibleBugWorkbench from './CrucibleBugWorkbench';
+import CrucibleEmuWorkbench from './CrucibleEmuWorkbench';
+import RasterCompilerWorkbench from './RasterCompilerWorkbench';
 import { sound } from '../lib/audio';
 
 export default function EditorialRooms() {
@@ -82,63 +85,77 @@ export default function EditorialRooms() {
               marginTop: '8px',
             }}
           >
-            Seven Rooms
+            Technical Arsenal
           </h2>
         </div>
 
         <p style={{ color: 'var(--grey-muted)', fontSize: '13px', lineHeight: 1.6, maxWidth: '440px', justifySelf: 'end' }}>
-          One idea ties every room together: <em>the log</em>. The hero is a replicated log. The transparency log is a Merkle tree over the same entries. The Chain Lab is a log of blocks.
+          Real systems engineering artifacts. Inspect an upstream bug discovered in etcd-raft, step through instructions on an x86-64 user-mode emulator in Rust, or partition ONNX graphs for large satellite rasters.
         </p>
       </div>
 
-      {/* Asymmetric Editorial Spreads */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '80px' }}>
-        {/* ROOM 01 */}
+        {/* ROOM 01: CRUCIBLE & ETCD BUG REPLAY */}
         <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: '40px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr 1fr', gap: '40px', alignItems: 'start' }}>
-            <div>
-              <span style={{ fontSize: '11px', letterSpacing: '0.14em', color: 'var(--acid)' }}>ROOM 01</span>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '28px', color: 'var(--white)', textTransform: 'uppercase', marginTop: '6px' }}>
-                Cluster Lab
-              </h3>
-              <div style={{ fontSize: '11px', color: 'var(--grey-muted)', marginTop: '8px', letterSpacing: '0.08em' }}>
-                RUST / CRUCIBLE / WASM
-              </div>
-            </div>
-
-            <p style={{ fontSize: '14px', lineHeight: 1.8, color: 'var(--white)' }}>
-              Deterministic simulation testing running Crucible in the browser. <code style={{ color: 'var(--acid)' }}>raft-core</code> does no I/O, reads no clock, and spawns no threads. Driven by a seeded random generator in Web Workers. Every drop, latency spike, and network partition is completely reproducible from a seed.
+          <div style={{ marginBottom: '24px' }}>
+            <span style={{ fontSize: '11px', letterSpacing: '0.14em', color: 'var(--acid)' }}>ROOM 01 // CRUCIBLE</span>
+            <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '28px', color: 'var(--white)', textTransform: 'uppercase', marginTop: '6px' }}>
+              Deterministic World Testing &amp; Bug Discovery
+            </h3>
+            <p style={{ fontSize: '14px', lineHeight: 1.7, color: 'var(--grey-muted)', marginTop: '8px', maxWidth: '850px' }}>
+              Crucible runs distributed systems in a bit-identical virtual world with jump-on-idle scheduling, fault injection, and automated delta-debugging. Below is an interactive replay of the critical split-brain safety violation discovered in etcd-raft:
             </p>
-
-            <div style={{ borderLeft: '1px solid var(--hairline)', paddingLeft: '32px' }}>
-              <div style={{ fontSize: '11px', letterSpacing: '0.1em', color: 'var(--grey-muted)', marginBottom: '12px' }}>
-                VERIFICATION RECEIPTS
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px' }}>
-                <div>WGL CHECKER: <span style={{ color: 'var(--mint)' }}>PASS (STRICT LINEARIZABLE)</span></div>
-                <div>ELLE CYCLE: <span style={{ color: 'var(--mint)' }}>0 ANOMALIES</span></div>
-                <div>TLA+ MODEL: <span style={{ color: 'var(--acid)' }}>TLC CHECKED IN CI</span></div>
-              </div>
-            </div>
           </div>
+
+          <CrucibleBugWorkbench />
         </div>
 
-        {/* ROOM 02 */}
+        {/* ROOM 02: CRUCIBLE-EMU (X86-64 CPU EMULATOR) */}
+        <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: '40px' }}>
+          <div style={{ marginBottom: '24px' }}>
+            <span style={{ fontSize: '11px', letterSpacing: '0.14em', color: 'var(--acid)' }}>ROOM 02 // CRUCIBLE-EMU</span>
+            <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '28px', color: 'var(--white)', textTransform: 'uppercase', marginTop: '6px' }}>
+              x86-64 User-Mode CPU &amp; Virtual Kernel in Rust
+            </h3>
+            <p style={{ fontSize: '14px', lineHeight: 1.7, color: 'var(--grey-muted)', marginTop: '8px', maxWidth: '850px' }}>
+              Hand-written user-mode instruction emulator and virtual kernel. Decodes x86-64 machine code via iced-x86, tracks 64-bit general registers, and executes instructions in deterministic virtual time. Click &quot;STEP INSTRUCTION&quot; below:
+            </p>
+          </div>
+
+          <CrucibleEmuWorkbench />
+        </div>
+
+        {/* ROOM 03: RASTER COMPILER (ML SYSTEMS) */}
+        <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: '40px' }}>
+          <div style={{ marginBottom: '24px' }}>
+            <span style={{ fontSize: '11px', letterSpacing: '0.14em', color: 'var(--acid)' }}>ROOM 03 // RASTER COMPILER</span>
+            <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '28px', color: 'var(--white)', textTransform: 'uppercase', marginTop: '6px' }}>
+              Memory-Bounded ONNX Execution Planning
+            </h3>
+            <p style={{ fontSize: '14px', lineHeight: 1.7, color: 'var(--grey-muted)', marginTop: '8px', maxWidth: '850px' }}>
+              Rust tooling for executing large vision models on GeoTIFF rasters exceeding available RAM (e.g. Sentinel-2 satellite scenes). Plans subgraph cuts, enforces Windows Job Object committed memory caps, and profiles RAM vs disk-boundary spill trade-offs:
+            </p>
+          </div>
+
+          <RasterCompilerWorkbench />
+        </div>
+
+        {/* ROOM 04: TRANSPARENCY LOG (MERKLE + HASHCASH) */}
         <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: '40px' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr 1fr', gap: '40px', alignItems: 'start' }}>
             <div>
-              <span style={{ fontSize: '11px', letterSpacing: '0.14em', color: 'var(--acid)' }}>ROOM 02</span>
+              <span style={{ fontSize: '11px', letterSpacing: '0.14em', color: 'var(--acid)' }}>ROOM 04</span>
               <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '28px', color: 'var(--white)', textTransform: 'uppercase', marginTop: '6px' }}>
                 Transparency Log
               </h3>
               <div style={{ fontSize: '11px', color: 'var(--grey-muted)', marginTop: '8px', letterSpacing: '0.08em' }}>
-                RFC 6962 / ED25519
+                RFC 6962 / ED25519 / HASHCASH
               </div>
             </div>
 
             <div>
               <p style={{ fontSize: '14px', lineHeight: 1.8, color: 'var(--white)', marginBottom: '24px' }}>
-                An append-only Merkle tree log. Sign the guestbook below: your browser solves an 18-bit Hashcash proof-of-work in milliseconds and appends your entry into the tree with an Ed25519 signature.
+                RFC 6962-compliant Merkle tree log. Sign the guestbook below: your browser solves an 18-bit Hashcash proof-of-work in milliseconds and appends your entry into the tree with an Ed25519 signature.
               </p>
 
               {/* Interactive Guestbook Terminal */}
@@ -194,58 +211,33 @@ export default function EditorialRooms() {
           </div>
         </div>
 
-        {/* ROOM 03 & 04 */}
+        {/* ROOM 05: NEEDLE SEARCH & ROOM 06: ARENA */}
         <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: '40px' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px' }}>
-            {/* Chain Lab */}
-            <div>
-              <span style={{ fontSize: '11px', letterSpacing: '0.14em', color: 'var(--acid)' }}>ROOM 03 // CHAIN LAB</span>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', color: 'var(--white)', textTransform: 'uppercase', margin: '8px 0 12px' }}>
-                Proof-of-Work &amp; Sepolia Anchor
-              </h3>
-              <p style={{ fontSize: '13px', lineHeight: 1.7, color: 'var(--grey-muted)', marginBottom: '16px' }}>
-                Multi-worker proof-of-work mining in the browser with intentional chain forks and longest-chain reorgs. The Merkle root is anchored daily to an Ethereum Sepolia contract (`0x7b14...e29f`).
-              </p>
-              <div style={{ fontSize: '11px', color: 'var(--white)' }}>
-                ANCHOR TX: <a href="https://sepolia.etherscan.io" target="_blank" rel="noreferrer" style={{ color: 'var(--acid)', textDecoration: 'underline' }}>0x7b14c38d9921e29fa7b... &rarr;</a>
-              </div>
-            </div>
-
             {/* Needle Search */}
             <div>
-              <span style={{ fontSize: '11px', letterSpacing: '0.14em', color: 'var(--acid)' }}>ROOM 04 // NEEDLE SEARCH</span>
+              <span style={{ fontSize: '11px', letterSpacing: '0.14em', color: 'var(--acid)' }}>ROOM 05 // NEEDLE SEARCH</span>
               <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', color: 'var(--white)', textTransform: 'uppercase', margin: '8px 0 12px' }}>
                 Hybrid Inverted Index + HNSW
               </h3>
               <p style={{ fontSize: '13px', lineHeight: 1.7, color: 'var(--grey-muted)', marginBottom: '16px' }}>
-                BM25 lexical retrieval combined with HNSW vector graph traversal using Reciprocal Rank Fusion. Layer-by-layer greedy descent hopping nearest neighbours in real time.
+                Custom search engine combining BM25 lexical inverted index with an HNSW vector graph using Reciprocal Rank Fusion. Layer-by-layer greedy descent hopping nearest neighbours in real time.
               </p>
               <div style={{ fontSize: '11px', color: 'var(--white)' }}>
                 BENCHMARK: <span style={{ color: 'var(--mint)' }}>97.4% RECALL@10</span> // <span style={{ color: 'var(--acid)' }}>&lt; 2.8ms LATENCY</span>
               </div>
             </div>
-          </div>
-        </div>
 
-        {/* ROOM 05: ARENA (RATE LIMITER) */}
-        <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: '40px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr 1fr', gap: '40px', alignItems: 'start' }}>
+            {/* Arena (Go Rate Limiter) */}
             <div>
-              <span style={{ fontSize: '11px', letterSpacing: '0.14em', color: 'var(--acid)' }}>ROOM 05</span>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '28px', color: 'var(--white)', textTransform: 'uppercase', marginTop: '6px' }}>
-                Arena (Go)
+              <span style={{ fontSize: '11px', letterSpacing: '0.14em', color: 'var(--acid)' }}>ROOM 06 // ARENA (GO)</span>
+              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', color: 'var(--white)', textTransform: 'uppercase', margin: '8px 0 12px' }}>
+                Atomic Token-Bucket Limiter
               </h3>
-              <div style={{ fontSize: '11px', color: 'var(--grey-muted)', marginTop: '8px', letterSpacing: '0.08em' }}>
-                ATOMIC TOKEN-BUCKET LIMITER
-              </div>
-            </div>
-
-            <div>
-              <p style={{ fontSize: '14px', lineHeight: 1.8, color: 'var(--white)', marginBottom: '20px' }}>
-                High-throughput rate limiters in Go. Compare boundary-burst weaknesses of fixed-window algorithms against lock-free token buckets. Click below to fire requests:
+              <p style={{ fontSize: '13px', lineHeight: 1.7, color: 'var(--grey-muted)', marginBottom: '16px' }}>
+                High-throughput Go rate limiters demonstrating lock-free atomic token buckets vs boundary-burst weaknesses.
               </p>
-
-              <div style={{ display: 'flex', gap: '12px' }}>
+              <div style={{ display: 'flex', gap: '10px' }}>
                 <button
                   onClick={handleBurst}
                   style={{
@@ -253,14 +245,12 @@ export default function EditorialRooms() {
                     color: 'var(--black)',
                     fontWeight: 700,
                     border: 'none',
-                    padding: '10px 18px',
+                    padding: '8px 16px',
                     fontSize: '11px',
-                    letterSpacing: '0.08em',
                     cursor: 'pointer',
-                    fontFamily: 'inherit',
                   }}
                 >
-                  FIRE REQUEST ({tokens} TOKENS LEFT)
+                  BURST ({tokens} TOKENS)
                 </button>
                 <button
                   onClick={handleRefill}
@@ -268,53 +258,14 @@ export default function EditorialRooms() {
                     background: 'transparent',
                     border: '1px solid var(--hairline-hi)',
                     color: 'var(--white)',
-                    padding: '10px 14px',
+                    padding: '8px 12px',
                     fontSize: '11px',
                     cursor: 'pointer',
-                    fontFamily: 'inherit',
                   }}
                 >
-                  REFILL (10)
+                  REFILL
                 </button>
               </div>
-            </div>
-
-            <div style={{ borderLeft: '1px solid var(--hairline)', paddingLeft: '32px' }}>
-              <div style={{ fontSize: '11px', letterSpacing: '0.1em', color: 'var(--grey-muted)', marginBottom: '12px' }}>
-                LIMITER RESPONSE STREAM
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '11px' }}>
-                {logs.map((l, i) => (
-                  <div key={i} style={{ color: l.includes('429') ? 'var(--ember)' : 'var(--mint)' }}>
-                    {l}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ROOM 06 & 07 */}
-        <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: '40px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px' }}>
-            <div>
-              <span style={{ fontSize: '11px', letterSpacing: '0.14em', color: 'var(--acid)' }}>ROOM 06 // ENGINE ROOM</span>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', color: 'var(--white)', textTransform: 'uppercase', margin: '8px 0 12px' }}>
-                Observability &amp; Chaos
-              </h3>
-              <p style={{ fontSize: '13px', lineHeight: 1.7, color: 'var(--grey-muted)' }}>
-                Real p50/p99 production latencies, live OpenTelemetry span waterfalls for your own request, and a rate-limited chaos button that terminates a Docker container and tests automatic healing.
-              </p>
-            </div>
-
-            <div>
-              <span style={{ fontSize: '11px', letterSpacing: '0.14em', color: 'var(--acid)' }}>ROOM 07 // UNDER THE HOOD</span>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', color: 'var(--white)', textTransform: 'uppercase', margin: '8px 0 12px' }}>
-                19 Hand-Crafted Primitives
-              </h3>
-              <p style={{ fontSize: '13px', lineHeight: 1.7, color: 'var(--grey-muted)' }}>
-                Nineteen core systems components built from scratch: ring buffers, LSM-trees, bloom filters, SIMD vector kernels, and zero-copy binary parsers with true causal dependencies.
-              </p>
             </div>
           </div>
         </div>
