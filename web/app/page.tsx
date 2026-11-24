@@ -1,18 +1,14 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import CustomCursor from '../components/CustomCursor';
-import CyberBackground from '../components/CyberBackground';
-import TopTelemetryHUD from '../components/TopTelemetryHUD';
-import KineticHero from '../components/KineticHero';
-import KineticScrollBanner from '../components/KineticScrollBanner';
-import ClaimsSection from '../components/ClaimsSection';
-import InteractiveRooms from '../components/InteractiveRooms';
-import FiveTapesHero from '../components/FiveTapesHero';
+import LiquidDistortionCanvas from '../components/LiquidDistortionCanvas';
+import AvantGardeNav from '../components/AvantGardeNav';
+import EditorialHero from '../components/EditorialHero';
+import EditorialReceipts from '../components/EditorialReceipts';
+import EditorialRooms from '../components/EditorialRooms';
 import { RaftTapeCluster } from '../lib/consensus-engine';
 
 export default function HomePage() {
-  const [viewMode, setViewMode] = useState<'cyber' | 'teletype'>('cyber');
   const [cluster] = useState(() => new RaftTapeCluster(42891));
   const [clusterTick, setClusterTick] = useState(0);
 
@@ -21,7 +17,6 @@ export default function HomePage() {
   }, []);
 
   const leader = cluster.nodes.find(n => n.role === 'Leader' && !n.isCrashed);
-  const committedCount = leader ? leader.log.filter(e => e.isCommitted).length - 1 : 0;
   const activeCount = cluster.nodes.filter(n => !n.isCrashed).length;
 
   return (
@@ -30,82 +25,57 @@ export default function HomePage() {
         position: 'relative',
         width: '100%',
         minHeight: '100vh',
-        backgroundColor: '#080C13',
-        color: '#E6EAEF',
+        backgroundColor: '#060709',
+        color: '#F4F4F0',
         overflowX: 'hidden',
       }}
     >
-      {/* Interactive Custom Cursor */}
-      <CustomCursor />
+      {/* Interactive Liquid Wave Distortion Canvas */}
+      <LiquidDistortionCanvas />
 
-      {/* Dynamic 3D Particle Mesh Background */}
-      <CyberBackground />
+      {/* Avant-Garde Minimalist Navigation */}
+      <AvantGardeNav term={leader?.term ?? 1} activeCount={activeCount} />
 
-      {/* Floating High-Tech Systems HUD */}
-      <TopTelemetryHUD
-        onSwitchToTeletype={() => setViewMode(prev => prev === 'cyber' ? 'teletype' : 'cyber')}
-        clusterState={{
-          term: leader?.term ?? 1,
-          activeNodes: activeCount,
-          committed: Math.max(0, committedCount),
-          seed: cluster.seed,
+      {/* Monumental Kinetic Hero & 5-Channel Replicated Log Stream */}
+      <EditorialHero cluster={cluster} onUpdate={handleClusterUpdate} />
+
+      {/* Typographic Index of Verified Receipts (Zero Card Boxes) */}
+      <EditorialReceipts />
+
+      {/* Seven Rooms Editorial Spreads */}
+      <EditorialRooms />
+
+      {/* Razor-sharp Minimalist Footer */}
+      <footer
+        style={{
+          borderTop: '1px solid var(--hairline)',
+          padding: '48px 32px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          fontSize: '11px',
+          letterSpacing: '0.1em',
+          color: 'var(--grey-muted)',
+          textTransform: 'uppercase',
+          position: 'relative',
+          zIndex: 1,
         }}
-      />
-
-      {viewMode === 'teletype' ? (
-        /* Raw Teletype Tape view mode */
-        <div style={{ paddingTop: '80px' }}>
-          <FiveTapesHero onSwitchToClassic={() => setViewMode('cyber')} />
+      >
+        <div>
+          <span>SOMIL JHA // 2026 // THE WORKBENCH</span>
         </div>
-      ) : (
-        /* Primary Award-Winning Cyber-Systems View */
-        <>
-          {/* Monumental Kinetic Hero with Holographic Consensus Arena */}
-          <KineticHero cluster={cluster} onClusterUpdate={handleClusterUpdate} />
-
-          {/* Kinetic Marquee Typography Banner */}
-          <KineticScrollBanner />
-
-          {/* 3D Perspective Tilt Cards: Systems Claims & Receipts */}
-          <ClaimsSection />
-
-          {/* Interactive 3D Labs & Architecture Rooms */}
-          <InteractiveRooms />
-
-          {/* Footer */}
-          <footer
-            style={{
-              maxWidth: '1200px',
-              margin: '0 auto',
-              padding: '60px 24px',
-              borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              fontSize: '12px',
-              color: '#5A6878',
-              fontFamily: "'JetBrains Mono', monospace",
-              position: 'relative',
-              zIndex: 1,
-            }}
-          >
-            <div>
-              <span>SOMIL JHA // 2026 // THE WORKBENCH</span>
-            </div>
-            <div style={{ display: 'flex', gap: '24px' }}>
-              <a href="https://github.com/somiljha" target="_blank" rel="noreferrer" style={{ color: '#8F9CA9', textDecoration: 'none' }}>
-                GitHub
-              </a>
-              <a href="https://linkedin.com/in/somiljha" target="_blank" rel="noreferrer" style={{ color: '#8F9CA9', textDecoration: 'none' }}>
-                LinkedIn
-              </a>
-              <a href="mailto:somil@example.com" style={{ color: '#8F9CA9', textDecoration: 'none' }}>
-                Email
-              </a>
-            </div>
-          </footer>
-        </>
-      )}
+        <div style={{ display: 'flex', gap: '32px' }}>
+          <a href="https://github.com/somiljha" target="_blank" rel="noreferrer" style={{ color: 'var(--white)' }}>
+            GITHUB &rarr;
+          </a>
+          <a href="https://linkedin.com/in/somiljha" target="_blank" rel="noreferrer" style={{ color: 'var(--white)' }}>
+            LINKEDIN &rarr;
+          </a>
+          <a href="mailto:somil@example.com" style={{ color: 'var(--white)' }}>
+            CONTACT &rarr;
+          </a>
+        </div>
+      </footer>
     </main>
   );
 }
