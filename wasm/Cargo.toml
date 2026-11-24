@@ -1,0 +1,17 @@
+[package]
+name = "workbench-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+merkle = { path = "../crates/merkle" }
+raft-core = { path = "../crates/raft-core" }
+crucible-sim = { path = "../crates/crucible-sim" }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+wasm-bindgen = { workspace = true }
+getrandom = { workspace = true }

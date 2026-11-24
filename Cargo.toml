@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/raft-core",
+    "crates/crucible-sim",
+    "crates/checkers",
+    "crates/merkle",
+    "crates/gateway",
+    "crates/raft-node",
+    "wasm",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Somil Jha <somil@example.com>"]
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+ed25519-dalek = { version = "2.1", features = ["rand_core"] }
+rand = "0.8"
+rand_chacha = "0.3"
+thiserror = "2.0"
+anyhow = "1.0"
+proptest = "1.5"
+tokio = { version = "1.43", features = ["full"] }
+tracing = "0.1"
+wasm-bindgen = "0.2"
+getrandom = { version = "0.2", features = ["js"] }

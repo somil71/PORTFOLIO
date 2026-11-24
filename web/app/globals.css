@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,300;0,400;1,300&display=swap');
+
+:root {
+  --tape-stock: #DCE0D6;
+  --ink-committed: #16202B;
+  --pencil-grey: #7B8794;
+  --ember-leader: #E4572E;
+  --rose-fault: #B3263A;
+
+  --rooms-ground: #10161D;
+  --rooms-surface: #18212B;
+  --rooms-text: #E6EAEF;
+  --color-rust: #E4572E;
+  --color-go: #3CC8E6;
+  --color-crypto: #A78BFA;
+  --color-chain: #F2C14E;
+  --color-healthy: #6EE7A8;
+  --color-fault: #B3263A;
+
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, Menlo, monospace;
+  --font-display: 'Playfair Display', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--tape-stock);
+  color: var(--ink-committed);
+  font-family: var(--font-mono);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure no bold weights are used in the hero */
+b, strong, h1, h2, h3, h4, h5, h6 {
+  font-weight: 300;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--ember-leader);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Paper texture simulation overlay */
+.paper-stock {
+  background-color: var(--tape-stock);
+  background-image: radial-gradient(rgba(22, 32, 43, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
