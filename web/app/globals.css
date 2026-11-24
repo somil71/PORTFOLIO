@@ -1,58 +1,135 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,300;0,400;1,300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;1,300&display=swap');
 
 :root {
-  --tape-stock: #DCE0D6;
-  --ink-committed: #16202B;
-  --pencil-grey: #7B8794;
-  --ember-leader: #E4572E;
-  --rose-fault: #B3263A;
+  /* Teletype Paper & Ink Palette */
+  --tape:          #EEF0EA;
+  --tape-hi:       #FAF6EE;
+  --tape-curl:     #DDD4C5;
+  --ink:           #16202B;
+  --pencil:        #8392A2;
+  --ember:         #E4572E;
+  --ember-glow:    rgba(228, 87, 46, 0.42);
+  --rose:          #B3263A;
+  --mint:          #6EE7A8;
+  --bg:            #D8DDD4;
 
-  --rooms-ground: #10161D;
-  --rooms-surface: #18212B;
-  --rooms-text: #E6EAEF;
-  --color-rust: #E4572E;
-  --color-go: #3CC8E6;
-  --color-crypto: #A78BFA;
-  --color-chain: #F2C14E;
-  --color-healthy: #6EE7A8;
-  --color-fault: #B3263A;
+  /* Circuit Board & Dark Terminal Palette */
+  --pcb-bg:        #0E141C;
+  --pcb-surface:   #141D27;
+  --pcb-card:      #192330;
+  --pcb-border:    rgba(255, 255, 255, 0.08);
+  --pcb-border-hi: rgba(255, 255, 255, 0.16);
+  --pcb-trace:     rgba(60, 200, 230, 0.25);
+  --text-main:     #E6EAEF;
+  --text-dim:      #8F9CA9;
+  --text-muted:    #5A6878;
 
-  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, Menlo, monospace;
-  --font-display: 'Playfair Display', Georgia, serif;
+  /* Domain Accent Colors */
+  --circuit-cyan:   #3CC8E6;
+  --circuit-violet: #A78BFA;
+  --circuit-gold:   #F2C14E;
+  --circuit-mint:   #6EE7A8;
+  --circuit-ember:  #E4572E;
+  --circuit-slate:  #5A6878;
+
+  /* Typographic Hierarchy */
+  --font-mono:          'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --font-display-serif: 'Instrument Serif', 'Cinzel', 'Playfair Display', Georgia, serif;
 }
 
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html, body {
+html {
+  scroll-behavior: smooth;
+}
+
+body {
   width: 100%;
-  min-height: 100vh;
-  background-color: var(--tape-stock);
-  color: var(--ink-committed);
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-mono);
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-/* Ensure no bold weights are used in the hero */
-b, strong, h1, h2, h3, h4, h5, h6 {
-  font-weight: 300;
+/* ── Circuit Board & Assembly Keyframes ── */
+@keyframes pulseLed {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+    box-shadow: 0 0 5px currentColor;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+    box-shadow: 0 0 12px currentColor, 0 0 20px currentColor;
+  }
 }
 
-a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@keyframes circuitTrace {
+  0% {
+    stroke-dashoffset: 600;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.7;
+  }
 }
 
-a:hover {
-  color: var(--ember-leader);
+@keyframes assemblySlideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-56px) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
 }
 
+@keyframes assemblySlideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(56px) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes teletypeBreathe {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes tickerMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Utility Classes ── */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -62,12 +139,59 @@ a:hover {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
-  border-width: 0;
+  border: 0;
 }
 
-/* Paper texture simulation overlay */
-.paper-stock {
-  background-color: var(--tape-stock);
-  background-image: radial-gradient(rgba(22, 32, 43, 0.03) 1px, transparent 0);
-  background-size: 24px 24px;
+/* PCB Dot-Matrix Grid Background */
+.pcb-grid {
+  background-color: var(--pcb-bg);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(60, 200, 230, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px, 56px 56px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Etched Circuit Card Container */
+.circuit-card {
+  position: relative;
+  background: var(--pcb-surface);
+  border: 1px solid var(--pcb-border);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.circuit-card:hover {
+  border-color: var(--pcb-border-hi);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+/* Status Pulsing LED */
+.led-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulseLed 2.2s infinite ease-in-out;
+}
+
+/* Drafting Corner Reticle */
+.corner-reticle {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Mobile HUD telemetry responsiveness */
+@media (max-width: 640px) {
+  .hud-badge-compact {
+    display: none !important;
+  }
+  .hud-badge-mini {
+    padding: 2px 5px !important;
+    font-size: 9px !important;
+  }
 }

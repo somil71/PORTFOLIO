@@ -131,102 +131,105 @@ export class RaftTapeCluster {
     this.ticks++;
     this.eventsProcessed++;
 
-    // 1. Election timeouts & Candidate voting
-    for (const node of this.nodes) {
-      if (node.isCrashed) continue;
-
-      if (node.role !== 'Leader') {
-        node.ticksSinceLastLeaderContact++;
-        if (node.ticksSinceLastLeaderContact >= node.electionTimeoutTicks) {
-          // Become candidate
-          node.role = 'Candidate';
-          node.term++;
-          node.votedFor = node.id;
-          node.votes = new Set([node.id]);
-          node.ticksSinceLastLeaderContact = 0;
-          this.logEvent(`Node ${node.id} timed out. Starting election for Term ${node.term}.`, node.id);
-
-          // Request votes from peers
-          for (const peer of this.nodes) {
-            if (peer.id === node.id || peer.isCrashed) continue;
-            if (this.isPartitioned(node.id, peer.id)) continue;
-
-            if (peer.term < node.term || (peer.term === node.term && (peer.votedFor === null || peer.votedFor === node.id))) {
-              peer.term = node.term;
-              peer.votedFor = node.id;
-              node.votes.add(peer.id);
-            }
-          }
-
-          // Check quorum (3 of 5)
-          if (node.votes.size >= 3) {
-            node.role = 'Leader';
-            node.leaderId = node.id;
-            this.logEvent(`Node ${node.id} acquired quorum (${node.votes.size}/5). Elected LEADER for Term ${node.term}.`, node.id);
-            for (const peer of this.nodes) {
-              if (!peer.isCrashed && !this.isPartitioned(node.id, peer.id)) {
-                peer.role = 'Follower';
-                peer.leaderId = node.id;
-                peer.term = node.term;
-                peer.ticksSinceLastLeaderContact = 0;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    // 2. Leader appending and log replication
+    // 1. Leader sends heartbeats — resets follower election timers
     const leader = this.nodes.find(n => n.role === 'Leader' && !n.isCrashed);
     if (leader) {
-      // Append next char periodically
-      if (this.ticks % 3 === 0 && this.textCharIndex < this.textToPrint.length) {
-        const nextChar = this.textToPrint[this.textCharIndex++];
-        const newEntry: LogEntry = {
-          term: leader.term,
-          index: leader.log.length,
-          char: nextChar,
-          isCommitted: false,
-        };
-        leader.log.push(newEntry);
-      }
-
-      // Replicate entries to peers
       for (const peer of this.nodes) {
         if (peer.id === leader.id || peer.isCrashed) continue;
         if (this.isPartitioned(leader.id, peer.id)) continue;
-
+        // Heartbeat received: suppress election timeout
         peer.ticksSinceLastLeaderContact = 0;
         peer.leaderId = leader.id;
+        peer.role = 'Follower';
         peer.term = leader.term;
+      }
+    }
 
-        // Catch up peer log with leader log
-        while (peer.log.length < leader.log.length) {
-          const entryToCopy = leader.log[peer.log.length];
-          peer.log.push({ ...entryToCopy, isCommitted: false });
+    // 2. Election timeouts — only triggers if no heartbeat received
+    for (const node of this.nodes) {
+      if (node.isCrashed || node.role === 'Leader') continue;
+
+      node.ticksSinceLastLeaderContact++;
+      if (node.ticksSinceLastLeaderContact < node.electionTimeoutTicks) continue;
+
+      // --- Start Election ---
+      node.role = 'Candidate';
+      node.term++;
+      node.votedFor = node.id;
+      node.votes = new Set([node.id]);
+      node.ticksSinceLastLeaderContact = 0;
+      this.logEvent(`Node ${node.id} timed out. Starting election for Term ${node.term}.`, node.id);
+
+      // Request votes from peers
+      for (const peer of this.nodes) {
+        if (peer.id === node.id || peer.isCrashed) continue;
+        if (this.isPartitioned(node.id, peer.id)) continue;
+
+        if (peer.term < node.term || (peer.term === node.term && (peer.votedFor === null || peer.votedFor === node.id))) {
+          peer.term = node.term;
+          peer.votedFor = node.id;
+          peer.role = 'Follower';
+          node.votes.add(peer.id);
         }
       }
 
-      // Check quorum for each entry in leader's log
-      for (let i = 1; i < leader.log.length; i++) {
-        if (!leader.log[i].isCommitted) {
-          // Count replicas that have this index
-          let count = 1; // leader has it
-          for (const peer of this.nodes) {
-            if (peer.id !== leader.id && !peer.isCrashed && !this.isPartitioned(leader.id, peer.id)) {
-              if (peer.log.length > i && peer.log[i].char === leader.log[i].char) {
-                count++;
-              }
-            }
+      // Quorum check (need 3 of 5)
+      if (node.votes.size >= 3) {
+        node.role = 'Leader';
+        node.leaderId = node.id;
+        node.ticksSinceLastLeaderContact = 0; // leader never times itself out
+        this.logEvent(`Node ${node.id} won quorum (${node.votes.size}/5). LEADER for Term ${node.term}.`, node.id);
+        // Immediately reset all followers' timers
+        for (const peer of this.nodes) {
+          if (peer.id === node.id || peer.isCrashed) continue;
+          if (!this.isPartitioned(node.id, peer.id)) {
+            peer.leaderId = node.id;
+            peer.ticksSinceLastLeaderContact = 0;
           }
+        }
+        break; // Only one leader elected per tick
+      }
+    }
 
-          // Majority quorum rule (3 out of 5)
-          if (count >= 3) {
-            leader.log[i].isCommitted = true;
-            for (const peer of this.nodes) {
-              if (!peer.isCrashed && peer.log.length > i) {
-                peer.log[i].isCommitted = true;
-              }
+    // 3. Leader appending and log replication
+    const currentLeader = this.nodes.find(n => n.role === 'Leader' && !n.isCrashed);
+    if (currentLeader) {
+      // Append next char every 6 ticks (slower = more visible on tape)
+      if (this.ticks % 6 === 0 && this.textCharIndex < this.textToPrint.length) {
+        const nextChar = this.textToPrint[this.textCharIndex++];
+        currentLeader.log.push({
+          term: currentLeader.term,
+          index: currentLeader.log.length,
+          char: nextChar,
+          isCommitted: false,
+        });
+      }
+
+      // Replicate log to reachable followers
+      for (const peer of this.nodes) {
+        if (peer.id === currentLeader.id || peer.isCrashed) continue;
+        if (this.isPartitioned(currentLeader.id, peer.id)) continue;
+        while (peer.log.length < currentLeader.log.length) {
+          const entry = currentLeader.log[peer.log.length];
+          peer.log.push({ ...entry, isCommitted: false });
+        }
+      }
+
+      // Commit entries that have reached quorum (3 of 5 hold them)
+      for (let i = 1; i < currentLeader.log.length; i++) {
+        if (currentLeader.log[i].isCommitted) continue;
+        let count = 1; // leader always counts
+        for (const peer of this.nodes) {
+          if (peer.id === currentLeader.id || peer.isCrashed) continue;
+          if (peer.log.length > i && peer.log[i].char === currentLeader.log[i].char) {
+            count++;
+          }
+        }
+        if (count >= 3) {
+          currentLeader.log[i].isCommitted = true;
+          for (const peer of this.nodes) {
+            if (!peer.isCrashed && peer.log.length > i) {
+              peer.log[i].isCommitted = true;
             }
           }
         }

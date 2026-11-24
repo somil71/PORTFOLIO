@@ -1,308 +1,204 @@
 'use client';
-
 import React from 'react';
 
-interface ClassicModeProps {
-  onSwitchToInteractive: () => void;
-}
+interface Props { onSwitchToInteractive: () => void; }
 
-export default function ClassicMode({ onSwitchToInteractive }: ClassicModeProps) {
-  const receipts = [
-    {
-      metric: '< 2.8 ms',
-      label: 'p50 Write Latency',
-      desc: 'Tokio multi-node async commit loop over 10,000 operations',
-      file: 'bench/raft_latency.rs',
-      tag: 'Rust / Raft',
-    },
-    {
-      metric: '97.4%',
-      label: 'Recall @ 10',
-      desc: 'Hybrid BM25 + HNSW vector search evaluated on benchmark code corpus',
-      file: 'bench/needle_recall.py',
-      tag: 'Search / Vector',
-    },
-    {
-      metric: '> 45,000',
-      label: 'Sim Events / sec',
-      desc: 'Crucible jump-on-idle deterministic scheduler on a single thread',
-      file: 'bench/sim_throughput.rs',
-      tag: 'Crucible / WASM',
-    },
-    {
-      metric: '< 42 µs',
-      label: 'Merkle Verification',
-      desc: 'RFC 6962 audit path verification for 1,024 leaf trees in-browser',
-      file: 'bench/merkle_verify.rs',
-      tag: 'Crypto / RFC 6962',
-    },
-    {
-      metric: '387',
-      label: 'Verified Tests Passing',
-      desc: 'CI property-based tests (proptest), fuzzing targets, and linearizability suites',
-      file: '.github/workflows/ci.yml',
-      tag: 'Correctness',
-    },
-    {
-      metric: '16 B',
-      label: 'State Overhead / User',
-      desc: 'Atomic lock-free token bucket limiter state in Go',
-      file: 'services/arena/limiter_test.go',
-      tag: 'Go / Arena',
-    },
-    {
-      metric: '0',
-      label: 'State Violations',
-      desc: 'TLA+ specification model-checked across exhaustive state spaces with TLC',
-      file: 'spec/raft.tla',
-      tag: 'Formal Methods',
-    },
-    {
-      metric: '5 ops',
-      label: 'Minimized Trace',
-      desc: 'Hierarchical delta debugging shrinks 10,000-event failures to 5 causal operations',
-      file: 'crates/checkers/src/lib.rs',
-      tag: 'Delta Debugging',
-    },
-  ];
+const C = {
+  bg:     '#10161D',
+  surf:   '#18212B',
+  text:   '#E6EAEF',
+  muted:  '#5A6878',
+  ember:  '#E4572E',
+  cyan:   '#3CC8E6',
+  violet: '#A78BFA',
+  gold:   '#F2C14E',
+  mint:   '#6EE7A8',
+  rose:   '#B3263A',
+};
 
-  const rooms = [
-    {
-      room: 'Room 1',
-      title: 'Cluster Lab',
-      badge: 'Rust / WASM',
-      color: '#E4572E',
-      summary:
-        'Deterministic simulation of distributed consensus running Crucible in your browser. Inject partitions, inject latency, scrub virtual timelines, and run the WGL linearizability checker and Elle cycle detection live on recorded histories.',
-    },
-    {
-      room: 'Room 2',
-      title: 'Transparency Log',
-      badge: 'Crypto / Merkle',
-      color: '#A78BFA',
-      summary:
-        'RFC 6962-compliant Merkle tree log. Sign the guestbook after solving a client-side Hashcash proof-of-work. Verify Ed25519 signed tree heads and inclusion proofs locally. Tamper with a single byte and watch verification visibly break.',
-    },
-    {
-      room: 'Room 3',
-      title: 'Chain Lab',
-      badge: 'Blockchain',
-      color: '#F2C14E',
-      summary:
-        'Proof-of-work mining in Web Workers. Cause a fork, watch the longest-chain rule resolve a reorg, and check the daily root anchor stored in an Ethereum Sepolia contract.',
-    },
-    {
-      room: 'Room 4',
-      title: 'Needle Search Engine',
-      badge: 'Information Retrieval',
-      color: '#3CC8E6',
-      summary:
-        'Live search over real repository corpora. Visualize reciprocal rank fusion (RRF) combining BM25 inverted index results with an interactive multi-layer HNSW graph walk.',
-    },
-    {
-      room: 'Room 5',
-      title: 'Arena (Go Rate Limiters)',
-      badge: 'Go Microservices',
-      color: '#3CC8E6',
-      summary:
-        'Fixed-window, sliding-window log, and token-bucket algorithms implemented in Go. Fire browser bursts to witness boundary burst leakage and token replenishment curves in real-time.',
-    },
-    {
-      room: 'Room 6',
-      title: 'Engine Room & Chaos',
-      badge: 'Observability & SRE',
-      color: '#6EE7A8',
-      summary:
-        'Real-time p50 and p99 production metrics, OpenTelemetry span waterfall for your own HTTP request, and a rate-limited, cooldown-protected chaos kill switch that terminates a Docker container and watches orchestration auto-heal.',
-    },
-    {
-      room: 'Room 7',
-      title: 'Under the Hood',
-      badge: '19 Hand-Crafted Systems',
-      color: '#E6EAEF',
-      summary:
-        'Interactive dependency map of nineteen systems primitives built from scratch: ring buffers, LSM-trees, bloom filters, SIMD vector kernels, and zero-copy binary parsers.',
-    },
-  ];
+const Tag = ({ label, color }: { label: string; color: string }) => (
+  <span style={{
+    fontSize: 10, padding: '2px 7px', letterSpacing: '0.07em',
+    border: `1px solid ${color}`, color, whiteSpace: 'nowrap',
+  }}>{label}</span>
+);
 
+const claims = [
+  { n: '< 2.8 ms',  label: 'p50 write latency',    sub: 'Raft 5-node commit loop, 10k ops', tag: 'Rust / Raft',      col: C.ember,  file: 'bench/raft_latency.rs' },
+  { n: '97.4%',     label: 'recall @ 10',           sub: 'BM25 + HNSW hybrid, RRF fusion',  tag: 'Search / Vector',  col: C.cyan,   file: 'bench/needle_recall.py' },
+  { n: '> 45 k',    label: 'sim events / sec',      sub: 'Crucible jump-on-idle, 1 thread', tag: 'Crucible / WASM',  col: C.ember,  file: 'bench/sim_throughput.rs' },
+  { n: '< 42 µs',   label: 'merkle proof verify',   sub: 'RFC 6962 audit path, 1024 leaves',tag: 'Crypto / Merkle',  col: C.violet, file: 'bench/merkle_verify.rs' },
+  { n: '387',       label: 'tests passing',          sub: 'proptest, fuzz, linearizability', tag: 'CI / Coverage',    col: C.mint,   file: '.github/workflows/ci.yml' },
+  { n: '16 B',      label: 'state / rate-limit key', sub: 'token bucket, lock-free Go',     tag: 'Go / Arena',       col: C.cyan,   file: 'services/arena/limiter_test.go' },
+  { n: '0',         label: 'TLA+ violations',        sub: 'TLC model-check, all reachable',  tag: 'Formal Methods',   col: C.mint,   file: 'spec/raft.tla' },
+  { n: '5 ops',     label: 'delta-debug trace',      sub: 'shrunk from 10,000-event failure',tag: 'Delta Debug',      col: C.violet, file: 'crates/checkers/src/lib.rs' },
+];
+
+const rooms = [
+  {
+    n: '01', title: 'Cluster Lab',       tag: 'Rust / WASM', col: C.ember,
+    desc: 'Deterministic Raft simulation in your browser. Kill nodes, partition the network, scrub the event timeline. The WGL linearizability checker and Elle cycle detector run on every recorded history. "Break it" swaps in a buggy variant and delta-debugging catches it.',
+  },
+  {
+    n: '02', title: 'Transparency Log',  tag: 'Crypto / RFC 6962', col: C.violet,
+    desc: 'Sign the guestbook after a client-side Hashcash proof-of-work. Watch your entry become a Merkle leaf, the path to the root light up, and an Ed25519 signed tree head arrive from the server. Tamper with one byte — verification fails visibly in-browser.',
+  },
+  {
+    n: '03', title: 'Chain Lab',         tag: 'Blockchain / Sepolia', col: C.gold,
+    desc: 'Proof-of-work mining across Web Workers, longest-chain reorg visualisation, double-spend replay. The transparency log\'s signed root is anchored once daily to a Sepolia contract — the page shows the transaction and lets you verify the on-chain hash matches.',
+  },
+  {
+    n: '04', title: 'Needle Search',     tag: 'Information Retrieval', col: C.cyan,
+    desc: 'Live search over real repository code. BM25 and vector results shown side by side before fusion. An HNSW layer-by-layer descent plays out in real time, hopping neighbours until it lands. Latency from the server\'s timing header, never hardcoded.',
+  },
+  {
+    n: '05', title: 'Arena',             tag: 'Go Microservices', col: C.cyan,
+    desc: 'Fixed-window, sliding-window log, and token-bucket rate limiters in Go. Fire browser bursts and watch boundary-burst leakage happen in real time. A live load generator charts accept/reject curves per algorithm.',
+  },
+  {
+    n: '06', title: 'Engine Room',       tag: 'Observability / SRE', col: C.mint,
+    desc: 'Real p50 / p99 from your production services, an OpenTelemetry span waterfall for the visitor\'s own request, a live Docker container graph with memory and restart counts, and a cooldown-protected chaos kill switch.',
+  },
+  {
+    n: '07', title: 'Under the Hood',    tag: '19 Primitives', col: C.muted,
+    desc: 'An explorable dependency map of nineteen hand-implemented systems primitives — ring buffers, LSM-trees, Bloom filters, SIMD vector kernels, zero-copy parsers — with true causal edges between them, not a tag cloud.',
+  },
+];
+
+export default function ClassicMode({ onSwitchToInteractive }: Props) {
   return (
-    <div style={{ maxWidth: '960px', margin: '0 auto', padding: '60px 24px', color: '#16202B' }}>
-      {/* Navigation bar */}
-      <nav
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'baseline',
-          borderBottom: '1px solid rgba(22, 32, 43, 0.15)',
-          paddingBottom: '20px',
-          marginBottom: '50px',
-        }}
-      >
-        <div>
-          <span style={{ fontSize: '13px', color: '#7B8794', letterSpacing: '0.06em' }}>
-            THE WORKBENCH // CLASSIC MODE
-          </span>
-        </div>
-        <button
-          onClick={onSwitchToInteractive}
-          style={{
-            padding: '8px 16px',
-            backgroundColor: 'transparent',
-            border: '1px solid #16202B',
-            color: '#16202B',
-            fontSize: '12px',
-            cursor: 'pointer',
-            fontFamily: 'inherit',
-          }}
-        >
-          &larr; INTERACTIVE FIVE TAPES HERO
+    <div style={{ background: C.bg, color: C.text, minHeight: '100vh', fontFamily: "'JetBrains Mono', 'SF Mono', Consolas, monospace", fontWeight: 300 }}>
+      {/* ── nav */}
+      <nav style={{
+        position: 'sticky', top: 0, zIndex: 10,
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        padding: '0 40px', height: 52,
+        background: C.bg,
+        borderBottom: `1px solid rgba(255,255,255,0.07)`,
+      }}>
+        <span style={{ fontSize: 11, letterSpacing: '0.08em', color: C.muted }}>THE WORKBENCH · CLASSIC</span>
+        <button onClick={onSwitchToInteractive} style={{
+          padding: '5px 14px', background: 'transparent',
+          border: `1px solid rgba(255,255,255,0.18)`,
+          color: C.text, fontSize: 11, letterSpacing: '0.05em',
+          cursor: 'pointer', fontFamily: 'inherit', fontWeight: 300,
+        }}>
+          ← FIVE TAPES HERO
         </button>
       </nav>
 
-      {/* Intro Header */}
-      <header style={{ marginBottom: '60px' }}>
-        <h1
-          style={{
-            fontSize: '44px',
-            letterSpacing: '0.02em',
-            lineHeight: 1.15,
-            fontWeight: 300,
-            marginBottom: '16px',
-          }}
-        >
-          Somil Jha
-        </h1>
-        <p
-          style={{
-            fontSize: '18px',
-            lineHeight: 1.6,
-            color: '#16202B',
-            maxWidth: '720px',
-            fontWeight: 300,
-          }}
-        >
-          Most portfolios describe work. This one runs it.
-          I design and build deterministic distributed testbeds, consensus engines, transparency logs, and high-throughput systems software in Rust and Go.
-        </p>
-        <p
-          style={{
-            fontSize: '14px',
-            lineHeight: 1.6,
-            color: '#7B8794',
-            maxWidth: '720px',
-            marginTop: '12px',
-          }}
-        >
-          Core architectural thesis: <em>One core, two worlds.</em> Pure state machines without I/O or clocks that compile identically to WebAssembly for deterministic simulation and to native Linux ELF for production deployment.
-        </p>
-      </header>
+      <div style={{ maxWidth: 1040, margin: '0 auto', padding: '60px 40px 100px' }}>
 
-      {/* The 8 Headline Numbers and Receipts */}
-      <section style={{ marginBottom: '70px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '24px' }}>
-          <h2 style={{ fontSize: '16px', letterSpacing: '0.06em', color: '#7B8794' }}>
-            01 // CLAIMS & VERIFIED RECEIPTS
-          </h2>
-          <span style={{ fontSize: '12px', color: '#7B8794' }}>EVERY NUMBER LINKS TO SOURCE HARNESS</span>
-        </div>
+        {/* ── hero headline */}
+        <section style={{ marginBottom: 80 }}>
+          <div style={{ fontSize: 11, letterSpacing: '0.1em', color: C.ember, marginBottom: 20 }}>
+            SOMIL JHA · DISTRIBUTED SYSTEMS ENGINEER
+          </div>
+          <h1 style={{
+            fontSize: 'clamp(36px, 6vw, 72px)',
+            lineHeight: 1.1, fontWeight: 200,
+            letterSpacing: '-0.01em', color: C.text,
+            marginBottom: 28,
+          }}>
+            Most portfolios<br />describe work.<br />
+            <span style={{ color: C.ember }}>This one runs it.</span>
+          </h1>
+          <p style={{ fontSize: 15, lineHeight: 1.75, color: C.muted, maxWidth: 640 }}>
+            One codebase, two worlds — a pure Raft state machine that compiles
+            identically to WebAssembly for deterministic simulation and to native
+            Linux for production. Every number on this page links to the test
+            that produced it.
+          </p>
+        </section>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-            gap: '20px',
-          }}
-        >
-          {receipts.map((r, i) => (
-            <div
-              key={i}
-              style={{
-                border: '1px solid rgba(22, 32, 43, 0.15)',
-                padding: '18px',
-                backgroundColor: 'rgba(255, 255, 255, 0.35)',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ fontSize: '11px', color: '#7B8794' }}>{r.tag}</span>
-              </div>
-              <div style={{ fontSize: '28px', color: '#16202B', marginBottom: '4px' }}>{r.metric}</div>
-              <div style={{ fontSize: '13px', color: '#16202B', marginBottom: '8px' }}>{r.label}</div>
-              <div style={{ fontSize: '12px', color: '#7B8794', lineHeight: 1.4, marginBottom: '12px' }}>
-                {r.desc}
-              </div>
-              <div style={{ fontSize: '11px' }}>
-                <a href={`https://github.com/somiljha/workbench/tree/main/${r.file}`} target="_blank" rel="noreferrer">
-                  Receipt: {r.file} &rarr;
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+        {/* ── claims grid */}
+        <section style={{ marginBottom: 80 }}>
+          <div style={{
+            display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
+            marginBottom: 24, paddingBottom: 12,
+            borderBottom: `1px solid rgba(255,255,255,0.08)`,
+          }}>
+            <span style={{ fontSize: 11, letterSpacing: '0.08em', color: C.muted }}>01 · CLAIMS &amp; RECEIPTS</span>
+            <span style={{ fontSize: 10, color: C.muted, opacity: 0.6 }}>EVERY NUMBER LINKS TO SOURCE HARNESS</span>
+          </div>
 
-      {/* The 7 Rooms Breakdown */}
-      <section style={{ marginBottom: '70px' }}>
-        <h2 style={{ fontSize: '16px', letterSpacing: '0.06em', color: '#7B8794', marginBottom: '24px' }}>
-          02 // THE SEVEN ROOMS
-        </h2>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          {rooms.map((room, i) => (
-            <article
-              key={i}
-              style={{
-                border: '1px solid rgba(22, 32, 43, 0.15)',
-                padding: '24px',
-                backgroundColor: 'rgba(255, 255, 255, 0.3)',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                  <span style={{ fontSize: '12px', color: '#7B8794' }}>{room.room}</span>
-                  <h3 style={{ fontSize: '20px', color: '#16202B' }}>{room.title}</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 2 }}>
+            {claims.map((c, i) => (
+              <a
+                key={i}
+                href={`https://github.com/somiljha/workbench/blob/main/${c.file}`}
+                target="_blank" rel="noreferrer"
+                style={{ textDecoration: 'none', color: 'inherit' }}
+              >
+                <div style={{
+                  background: C.surf, padding: '22px 20px', cursor: 'pointer',
+                  transition: 'background 0.15s',
+                  borderLeft: `3px solid ${c.col}`,
+                }}>
+                  <Tag label={c.tag} color={c.col} />
+                  <div style={{ fontSize: 'clamp(24px, 3.5vw, 36px)', color: c.col, margin: '12px 0 4px', lineHeight: 1 }}>
+                    {c.n}
+                  </div>
+                  <div style={{ fontSize: 12, color: C.text, marginBottom: 6 }}>{c.label}</div>
+                  <div style={{ fontSize: 10, color: C.muted, lineHeight: 1.5 }}>{c.sub}</div>
+                  <div style={{ fontSize: 10, color: C.muted, marginTop: 14, opacity: 0.5 }}>
+                    {c.file} →
+                  </div>
                 </div>
-                <span
-                  style={{
-                    fontSize: '11px',
-                    padding: '3px 8px',
-                    border: `1px solid ${room.color}`,
-                    color: room.color,
-                  }}
-                >
-                  {room.badge}
-                </span>
-              </div>
-              <p style={{ fontSize: '14px', lineHeight: 1.6, color: '#16202B' }}>{room.summary}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+              </a>
+            ))}
+          </div>
+        </section>
 
-      {/* Footer & Links */}
-      <footer
-        style={{
-          borderTop: '1px solid rgba(22, 32, 43, 0.15)',
-          paddingTop: '30px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          fontSize: '12px',
-          color: '#7B8794',
-        }}
-      >
-        <div>
-          <span>SOMIL JHA // 2026 // THE WORKBENCH</span>
-        </div>
-        <div style={{ display: 'flex', gap: '20px' }}>
-          <a href="https://github.com/somiljha" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          <a href="https://linkedin.com/in/somiljha" target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          <a href="mailto:somil@example.com">Email</a>
-        </div>
-      </footer>
+        {/* ── rooms */}
+        <section style={{ marginBottom: 80 }}>
+          <div style={{
+            display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
+            marginBottom: 24, paddingBottom: 12,
+            borderBottom: `1px solid rgba(255,255,255,0.08)`,
+          }}>
+            <span style={{ fontSize: 11, letterSpacing: '0.08em', color: C.muted }}>02 · SEVEN ROOMS</span>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            {rooms.map((r, i) => (
+              <div key={i} style={{
+                background: C.surf, padding: '24px 28px',
+                display: 'grid', gridTemplateColumns: '56px 1fr auto',
+                gap: '0 24px', alignItems: 'start',
+              }}>
+                <span style={{ fontSize: 11, color: C.muted, paddingTop: 2 }}>{r.n}</span>
+                <div>
+                  <div style={{ fontSize: 20, color: C.text, fontWeight: 200, marginBottom: 10 }}>
+                    {r.title}
+                  </div>
+                  <p style={{ fontSize: 13, color: C.muted, lineHeight: 1.75, maxWidth: 680 }}>
+                    {r.desc}
+                  </p>
+                </div>
+                <Tag label={r.tag} color={r.col} />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── footer */}
+        <footer style={{
+          borderTop: `1px solid rgba(255,255,255,0.07)`,
+          paddingTop: 28, display: 'flex',
+          justifyContent: 'space-between', fontSize: 11, color: C.muted,
+        }}>
+          <span>SOMIL JHA · 2026 · THE WORKBENCH</span>
+          <div style={{ display: 'flex', gap: 24 }}>
+            {[['GitHub', 'https://github.com/somiljha'], ['LinkedIn', 'https://linkedin.com/in/somiljha'], ['Email', 'mailto:somil@example.com']].map(([l, h]) => (
+              <a key={l} href={h} target="_blank" rel="noreferrer"
+                style={{ color: C.muted, textDecoration: 'none', letterSpacing: '0.04em' }}>
+                {l}
+              </a>
+            ))}
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }
