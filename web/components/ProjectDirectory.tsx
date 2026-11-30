@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import ProjectBanner from './ProjectBanner';
+import { projectHooks } from '../lib/project-hooks';
 import {
   github,
   categories,
@@ -95,6 +96,12 @@ export default function ProjectDirectory() {
                 <a href={`/projects/${projectSlug(p)}/`}>{p.title}</a>
               </h3>
               <p>{p.summary}</p>
+              {projectHooks[projectSlug(p)] && (
+                <details className="directory-insight">
+                  <summary>{projectHooks[projectSlug(p)][0]}</summary>
+                  <p>{projectHooks[projectSlug(p)][1]}</p>
+                </details>
+              )}
               <div className="directory-card-footer">
                 <small>{p.stack}</small>
                 <a className="text-link" href={`/projects/${projectSlug(p)}/`}>

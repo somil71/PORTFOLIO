@@ -1,5 +1,5 @@
 import { projects } from '../lib/portfolio';
-import ProjectBanner from './ProjectBanner';
+import ProjectShowcase from './ProjectShowcase';
 
 const selections = [
   ['ignite', 'Bringing a campus together.', 'Web & community'],
@@ -31,22 +31,7 @@ export default function SelectedProjects() {
         {selections.map(([slug, headline, area]) => {
           const project = projects.find((p) => p.study === slug)!;
           return (
-            <article className={`project-panel panel-${slug}`} key={slug}>
-              <div className="panel-visual">
-                <ProjectBanner project={project} />
-              </div>
-              <div className="panel-content">
-                <p className="eyebrow">{area}</p>
-                <h3>{headline}</h3>
-                <p>{project.summary}</p>
-                <div className="panel-bottom">
-                  <span>{project.title}</span>
-                  <a className="button outline" href={`/projects/${slug}/`}>
-                    Explore project
-                  </a>
-                </div>
-              </div>
-            </article>
+            <ProjectShowcase key={slug} project={project} headline={headline} area={area} />
           );
         })}
       </div>

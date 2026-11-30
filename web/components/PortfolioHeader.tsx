@@ -1,3 +1,5 @@
+import ThemeToggle from './ThemeToggle';
+
 export default function PortfolioHeader() {
   return (
     <header className="site-header shell">
@@ -10,9 +12,10 @@ export default function PortfolioHeader() {
         <a href="/#about">About &amp; skills</a>
         <a href="/#events">Events</a>
       </nav>
-      <a className="contact-link" href="/#contact">
-        Get in touch
-      </a>
+      <div className="header-actions">
+        <ThemeToggle />
+        <a className="contact-link" href="/#contact">Get in touch</a>
+      </div>
     </header>
   );
 }

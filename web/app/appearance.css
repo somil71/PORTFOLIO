@@ -1,0 +1,111 @@
+/* Keep the reading surfaces independent from project artwork. */
+:root {
+  color-scheme: light;
+  --surface: #fafbf8;
+  --surface-raised: #e7ece5;
+  --accent: #395c43;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #111916;
+  --ink: #e5ebdf;
+  --muted: #adbbaa;
+  --line: #34453b;
+  --blue: #c9e7a0;
+  --hot: #eea47c;
+  --surface: #1a251f;
+  --surface-raised: #243229;
+  --accent: #d6eaaa;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+}
+.theme-toggle:hover { background: #8caa7d22; }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-sun { display: none; }
+[data-theme='dark'] .theme-sun { display: block; }
+[data-theme='dark'] .theme-moon { display: none; }
+.poster-header .theme-toggle { border-color: #b4c3a961; }
+
+/* Dark surfaces across the homepage and every project page. */
+[data-theme='dark'] body { background-image: none; }
+[data-theme='dark'] .studio-work,
+[data-theme='dark'] .case-related { background: var(--paper); color: var(--ink); }
+[data-theme='dark'] .studio-work h2 em { color: var(--accent); }
+[data-theme='dark'] .studio-work .eyebrow { color: var(--muted); }
+[data-theme='dark'] .directory-card,
+[data-theme='dark'] .search-field,
+[data-theme='dark'] .case-tools span { background: var(--surface); border-color: var(--line); }
+[data-theme='dark'] .search-field input::placeholder { color: #9aaa9b; }
+[data-theme='dark'] .filters button { border-color: var(--line); }
+[data-theme='dark'] .filters button[aria-pressed='true'] { background: var(--accent); color: #17231b; border-color: var(--accent); }
+[data-theme='dark'] .filters button:hover { border-color: var(--accent); }
+[data-theme='dark'] .directory-card:hover { box-shadow: 0 12px 30px #0003; border-color: #637a60; }
+[data-theme='dark'] .evidence-cover { background: #24342c; }
+[data-theme='dark'] .about-workbench { background: #17231d; border-color: var(--line); }
+[data-theme='dark'] .about-introduction h2 em { color: #e1b28e; }
+[data-theme='dark'] .about-person-note p,
+[data-theme='dark'] .skill-evidence-copy p,
+[data-theme='dark'] .skill-tools-label,
+[data-theme='dark'] .about-footnote,
+[data-theme='dark'] .explorer-heading > span,
+[data-theme='dark'] .experience-timeline time,
+[data-theme='dark'] .experience-timeline li > div > span { color: var(--muted); }
+[data-theme='dark'] .skill-explorer { background: var(--surface); border-color: #495b48; box-shadow: 6px 6px 0 #0b130e; }
+[data-theme='dark'] .explorer-heading,
+[data-theme='dark'] .skill-switcher,
+[data-theme='dark'] .skill-switcher button,
+[data-theme='dark'] .skill-project-link,
+[data-theme='dark'] .about-workbench .experience-heading,
+[data-theme='dark'] .about-workbench .experience-timeline li { border-color: var(--line); }
+[data-theme='dark'] .skill-switcher button { color: var(--muted); }
+[data-theme='dark'] .skill-switcher button[aria-pressed='true'] { background: #d6eaaa; color: #17231b; }
+[data-theme='dark'] .skill-switcher button:hover:not([aria-pressed='true']) { background: var(--surface-raised); color: var(--ink); }
+[data-theme='dark'] .skill-tool-chips li { color: #c0cdb8; border-color: #42513c; }
+[data-theme='dark'] .skill-project-link:hover { color: #e1b28e; }
+[data-theme='dark'] .resume-download { border-color: var(--line); }
+[data-theme='dark'] .resume-download:hover { background: var(--surface-raised); }
+[data-theme='dark'] .events li:hover { background: var(--surface); }
+[data-theme='dark'] .curiosity-question { background: #223329; color: var(--ink); }
+[data-theme='dark'] .curiosity-question p { color: #b5c3ac; }
+[data-theme='dark'] .workflow-cards li,
+[data-theme='dark'] .case-contribution { background: var(--surface); border-color: var(--line); }
+[data-theme='dark'] .workflow-cards p,
+[data-theme='dark'] .case-contribution dt { color: var(--muted); }
+[data-theme='dark'] .case-contribution dd { color: var(--ink); }
+[data-theme='dark'] .workflow-node { border-color: #93b180; }
+[data-theme='dark'] .brand-wordmark > span { color: #acbbaa; }
+[data-theme='dark'] .button.outline:hover { background: var(--surface-raised); color: var(--ink); }
+[data-theme='dark'] .motion-toggle { color: #e8efdc; border-color: #53715a; }
+[data-theme='dark'] .contact-letter { background: #364637; color: #f0e8d1; box-shadow: 8px 10px 0 #0003; }
+[data-theme='dark'] .contact-letter:before { background: linear-gradient(45deg, #69785d 50%, #171e1b 51%); }
+[data-theme='dark'] .letter-email { border-color: #8fa07866; }
+[data-theme='dark'] .letter-email:hover,
+[data-theme='dark'] .letter-actions > button { color: #e0ecbb; }
+
+@media (max-width: 850px) {
+  .site-header { flex-wrap: wrap; gap: 0; padding-top: 15px; }
+  .main-nav { order: 2; width: 100%; padding: 12px 0; }
+  .header-actions { margin-left: auto; }
+}
+@media (max-width: 600px) {
+  .header-actions { gap: 9px; }
+  .theme-toggle { width: 36px; height: 36px; }
+  .theme-toggle svg { width: 18px; height: 18px; }
+  .poster-header .contact-link, .header-actions .contact-link { font-size: .75rem; padding: 10px; }
+}
