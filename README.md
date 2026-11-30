@@ -1,4 +1,16 @@
-# The Workbench: A Portfolio That Runs
+# Somil Jha — Personal Portfolio
+
+The Next.js site in `web/` introduces Somil and brings together his software projects, academic research, skills and community work. The homepage features Needle, IGNITE Techfest and Echoes of the Forgotten. Visitors can search the wider directory by name or technology.
+
+- [Homepage and events](web/app/page.tsx)
+- [Project directory content and case studies](web/lib/portfolio.ts)
+- [Frontend setup and scripts](web/package.json)
+
+Run `npm ci` and `npm run dev` from `web/` to start the site. Run `npm run build` there to export it to `web/out/`.
+
+## The original Workbench design
+
+The notes below describe the earlier systems-demo concept. They document its intended architecture and benchmark targets. The current portfolio presents individual projects on their own pages.
 
 > *Most portfolios describe work. This one runs it.*
 >
@@ -85,10 +97,10 @@ workbench/
 cargo test --workspace
 ```
 
-### Running Classic Mode & Web Application
+### Running the personal portfolio
 ```bash
 cd web
 npm install
 npm run dev
 ```
-Navigate to `http://localhost:3000` to interact with Classic Mode and Five Tapes.
+Navigate to `http://localhost:3000` to browse the projects and events.
