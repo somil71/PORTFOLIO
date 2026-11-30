@@ -2,10 +2,8 @@ export default function PortfolioHeader() {
   return (
     <header className="site-header shell">
       <a className="brand" href="/" aria-label="Somil Jha, home">
-        <span className="monogram" aria-hidden="true">
-          sj<span>.</span>
-        </span>
-        Somil Jha
+        <svg className="signature-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M29 9H14L6 17l17 14-8 8H3M45 9v20L33 41H21" stroke="currentColor" strokeWidth="4" strokeLinejoin="miter"/><path d="m32 7 8 8M29 15l8 8" stroke="currentColor" strokeWidth="2"/></svg>
+        <span className="brand-wordmark">Somil Jha<span>Developer. Explorer.</span></span>
       </a>
       <nav className="main-nav" aria-label="Main navigation">
         <a href="/#work">Projects</a>

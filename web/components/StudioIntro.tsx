@@ -1,103 +1,41 @@
 'use client';
 
-import { useRef, type PointerEvent } from 'react';
+import { useState } from 'react';
+
+const explorations = [
+  { area: 'Game worlds', title: 'Echoes of the Forgotten', question: 'What makes a place feel real?', detail: 'From modular stonework to a sunlit library you could step into.', image: 'echoes.webp', source: 'Blender environment study / work in progress', href: 'echoes', alt: 'Sunlit stone arches and timber detailing in the Echoes library environment', label: 'Explore the world', position: '50% 50%' },
+  { area: 'Developer tools', title: 'Needle', question: 'Where do you start in unfamiliar code?', detail: 'A local search engine for finding a function and following its connections.', image: 'needle-interface.webp', source: 'Published project interface', href: 'needle', alt: 'The published Needle interface for local code search', label: 'Look inside Needle', position: '50% 0%' },
+  { area: 'Web & full stack', title: 'Momentum', question: 'How do you give a festival a front door?', detail: 'An event guide connecting the programme, people and places of a campus festival.', image: 'momentum-interface.webp', source: 'Runnable local frontend', href: 'momentum', alt: 'Momentum festival website with its event identity and navigation', label: 'Explore the website', position: '50% 0%' },
+  { area: 'AI & systems', title: 'Tessera', question: 'What if the image is bigger than memory?', detail: 'Planning how a vision model can work through a large satellite image.', image: 'tessera-raster.webp', source: 'Sentinel-2 input raster / project evidence', href: 'tessera', alt: 'Coastline and fields in a Sentinel-2 raster used in Tessera', label: 'Explore the planner', position: '50% 50%' },
+];
 
 export default function StudioIntro() {
-  const stage = useRef<HTMLDivElement>(null);
-  function move(event: PointerEvent<HTMLDivElement>) {
-    if (
-      event.pointerType !== 'mouse' ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      document.documentElement.classList.contains('motion-paused')
-    )
-      return;
-    const box = event.currentTarget.getBoundingClientRect();
-    stage.current?.style.setProperty(
-      '--portrait-shift',
-      `${((event.clientX - box.left) / box.width - 0.5) * 12}px`,
-    );
-  }
+  const [selected, setSelected] = useState(0);
+  const project = explorations[selected];
   return (
-    <section className="personal-poster" aria-labelledby="intro-name">
-      <div className="poster-meta shell">
-        <span>Software, systems & a sense of curiosity.</span>
-        <span>India / IILM University</span>
-      </div>
-      <div
-        className="poster-composition shell"
-        ref={stage}
-        onPointerMove={move}
-        onPointerLeave={() =>
-          stage.current?.style.setProperty('--portrait-shift', '0px')
-        }
-      >
-        <h1 className="poster-name" id="intro-name">
-          <span>Somil</span>
-          <em>Jha.</em>
-        </h1>
-        <div className="poster-portrait">
-          <div className="portrait-halo" aria-hidden="true" />
-          <img
-            className="portrait-person"
-            src="/portfolio/somil.avif"
-            width="1024"
-            height="1280"
-            alt="Somil Jha"
-            fetchPriority="high"
-          />
+    <section className="curiosity-intro" aria-labelledby="intro-name">
+      <div className="shell curiosity-layout">
+        <div className="curiosity-copy">
+          <p className="intro-person">Somil Jha <span>Developer & community lead</span></p>
+          <h1 id="intro-name">One question.<br />Another<br /><em>rabbit hole.</em></h1>
+          <p className="curiosity-description">A code search engine. A castle courtyard. A model that fills in molecules. I like finding out how things work by building them.</p>
+          <div className="curiosity-actions"><a className="intro-work-link" href="#work">Explore my work<span className="scroll-line" aria-hidden="true" /></a><a href="#about">Meet the person</a></div>
+          <div className="intro-personal-note"><div className="intro-small-portrait"><img className="portrait-person" src="/portfolio/somil.avif" alt="Somil Jha" width="1024" height="1280" /></div><p>Computer Science + AI/ML<br /><span>IILM University / Class of 2028</span></p><a href="/portfolio/Somil-Jha-Resume.pdf" download="Somil-Jha-Resume.pdf">Résumé</a></div>
         </div>
-        <span className="poster-handnote">
-          CS + AI/ML
-          <br />
-          <em>Class of 2028.</em>
-        </span>
-        <div className="poster-bio">
-          <p>
-            I write code, build worlds,
-            <br />
-            and bring people together.
-          </p>
-          <div className="poster-bio-links">
-            <a href="#about">A little about me</a>
-            <a
-              href="/portfolio/Somil-Jha-Resume.pdf"
-              download="Somil-Jha-Resume.pdf"
-            >
-              Résumé (PDF)
+        <div className="curiosity-work">
+          <div className="preview-invitation"><span>A few places curiosity took me</span><span className="preview-dial" aria-hidden="true">✦</span></div>
+          <div id="intro-project" className={`curiosity-preview preview-${project.href}`}>
+            <a href={`/projects/${project.href}/`} className="curiosity-scene" aria-label={`${project.label} / ${project.title}`}>
+              <img key={project.image} src={`/portfolio/${project.image}`} alt={project.alt} width="1000" height="700" style={{objectPosition: project.position}} fetchPriority={selected === 0 ? 'high' : 'auto'} />
+              <span className="scene-origin">{project.source}</span>
+              <span className="scene-project" key={project.href}><span>{project.area}</span><strong>{project.title}</strong><span className="scene-open">{project.label}</span></span>
             </a>
+            <div className="curiosity-question" aria-live="polite" aria-atomic="true"><h2>{project.question}</h2><p>{project.detail}</p></div>
           </div>
-        </div>
-        <a className="poster-project-tag" href="/projects/echoes/">
-          <span className="tag-crop">
-            <img
-              src="/portfolio/echoes.webp"
-              width="1000"
-              height="563"
-              alt="A sunlit library in the game world I’m building"
-            />
-          </span>
-          <span>
-            Currently building worlds
-            <br />
-            <strong>Echoes of the Forgotten</strong>
-          </span>
-        </a>
-      </div>
-      <div className="poster-index shell">
-        <span>Explore my work</span>
-        <a href="#directory">Web & full stack</a>
-        <a href="/projects/needle/">Developer tools</a>
-        <a href="/projects/tessera/">AI & research</a>
-        <a href="/projects/echoes/">Games & 3D</a>
-      </div>
-      <div className="poster-ticker" aria-hidden="true">
-        <div>
-          <span>WEB APPS / DEVELOPER TOOLS / AI RESEARCH / GAME WORLDS</span>
-          <i>✳</i>
-          <span>WEB APPS / DEVELOPER TOOLS / AI RESEARCH / GAME WORLDS</span>
-          <i>✳</i>
+          <div className="curiosity-switcher" aria-label="Choose a project to explore">{explorations.map((item, index) => <button type="button" aria-pressed={selected === index} aria-controls="intro-project" key={item.href} onClick={() => setSelected(index)}><span className="switcher-image"><img src={`/portfolio/${item.image}`} alt="" width="80" height="60" loading="lazy" /></span><span>{item.area}</span><i aria-hidden="true" /></button>)}</div>
         </div>
       </div>
+      <div className="curiosity-bottom shell"><a href="#work"><span className="scroll-line" aria-hidden="true" /> Keep exploring</a><p>Built with code. Shaped by curiosity.</p><a href="#events">And sometimes, with a whole community.</a></div>
     </section>
   );
 }
