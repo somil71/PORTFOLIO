@@ -1,0 +1,8 @@
+CancerFusion scope extract / source report dated 19 November 2026
+Source: docs/FINAL_EVIDENCE_AND_SCOPE_2026-11-19.md
+
+## Executive status
+
+CancerFusion AI currently has a four-input **research prototype**, plus independently reconstructed clinical/RNA survival studies. It does **not** have validated four-input survival performance, calibrated confidence, prospective clinical validation, or an image-based diagnosis result. The paper should report the clinical/RNA experiments and describe the image work as engineering feasibility only.
+
+The original pilot's perfect classification results used outcomes generated from the model's own risk score. They are invalid and withdrawn. The old `run_25_review_only` confusion matrix, ROC, precision–recall, Kaplan–Meier, and reliability plots are not clinical evidence and must not be used as final performance figures.

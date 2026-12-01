@@ -1,0 +1,16 @@
+Zenith source extract / 1 December 2026
+Source: daemon/src/deploy.rs
+Scope: source inspection; host deployment was not executed for this capture.
+Health-checking and blue-green swap are described as Phase 2 work in the source.
+
+#[serde(rename_all = "snake_case")]
+pub enum DeployStatus {
+    Queued,
+    Building,
+    Starting,
+    HealthChecking,
+    Switching,
+    Draining,
+    Live,
+    Failed,
+}

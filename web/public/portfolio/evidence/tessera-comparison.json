@@ -1,0 +1,16 @@
+{
+  "captured": "2026-12-01",
+  "check": "Recompare saved development-trial candidate and unsplit reference rasters",
+  "shape": [
+    1,
+    1088,
+    1088
+  ],
+  "compared_values": 1183744,
+  "differing_values": 0,
+  "max_absolute_error": 0.0,
+  "crs_matches": true,
+  "transform_matches": true,
+  "scope": "Numerical agreement of saved outputs. Not an independent model-accuracy evaluation or a frozen performance-protocol pass.",
+  "source": "https://github.com/somil71/Tessera/blob/main/docs/real-sentinel-trial.md"
+}

@@ -1,0 +1,51 @@
+Crucible core test capture / 1 December 2026
+Command: cargo test -p crucible-core --test core_suite --offline
+Scope: core data structures, virtual time, trace hashes and fault descriptions.
+
+
+running 40 tests
+test test_event_queue_monotonic_sequences ... ok
+test test_event_queue_default ... ok
+test test_event_queue_peek_does_not_consume ... ok
+test test_event_queue_time_jump ... ok
+test test_fault_dsl_clock_skew ... ok
+test test_fault_dsl_heal ... ok
+test test_fault_dsl_packet_loss ... ok
+test test_fault_dsl_partition ... ok
+test test_event_queue_fifo_order_on_same_time ... ok
+test test_fault_dsl_crash_node ... ok
+test test_fault_dsl_delay ... ok
+test test_event_queue_large_batch ... ok
+test test_event_queue_drain_to_empty ... ok
+test test_event_queue_empty_peek ... ok
+test test_event_queue_interleaved_timestamps ... ok
+test test_fault_dsl_restart_with_disk ... ok
+test test_fault_dsl_restart_without_disk ... ok
+test test_event_queue_single_item ... ok
+test test_fault_dsl_torn_write ... ok
+test test_fault_schedule_program ... ok
+test test_node_id_serde ... ok
+test test_node_id_ordering ... ok
+test test_seed_serde ... ok
+test test_seed_equality ... ok
+test test_thread_id_serde ... ok
+test test_thread_id_ordering ... ok
+test test_trace_hash_empty ... ok
+test test_trace_hash_avalanche ... ok
+test test_trace_hash_length ... ok
+test test_vtime_advance ... ok
+test test_trace_hash_non_commutative ... ok
+test test_vtime_default ... ok
+test test_vtime_advance_zero ... ok
+test test_vtime_from_millis ... ok
+test test_vtime_large_values ... ok
+test test_vtime_millis_rounding ... ok
+test test_vtime_ordering ... ok
+test test_vtime_serialization ... ok
+test test_vtime_zero ... ok
+test test_vtime_nanos_boundary ... ok
+
+test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running tests\core_suite.rs (target\debug\deps\core_suite-4331bb1875dde20d.exe)

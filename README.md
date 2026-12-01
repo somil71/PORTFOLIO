@@ -8,6 +8,8 @@ The Next.js site in `web/` introduces Somil and brings together his software pro
 
 Run `npm ci` and `npm run dev` from `web/` to start the site. Run `npm run build` there to export it to `web/out/`.
 
+The six leading case studies include scoped evidence snapshots in `web/public/portfolio/evidence/`. Needle search captures and the Crucible core test run were recorded on 1 December 2026; Tessera includes a fresh comparison of saved development outputs. Source extracts are identified separately from executed checks. Set `NEXT_PUBLIC_SITE_URL` during the build when deploying under a different canonical domain. Sharing images and the favicon are in `web/public/`.
+
 ## The original Workbench design
 
 The notes below describe the earlier systems-demo concept. They document its intended architecture and benchmark targets. The current portfolio presents individual projects on their own pages.

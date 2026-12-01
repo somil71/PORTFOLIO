@@ -4,12 +4,9 @@ import { useState } from 'react';
 import type { Project } from '../lib/portfolio';
 import ProjectBanner from './ProjectBanner';
 import ZenithBanner, { deploymentStages } from './ZenithBanner';
+import captures from '../lib/needle-captures.json';
+import { projectEvidence } from '../lib/project-evidence';
 
-const snippets = [
-  { terms: 'theme dark light toggle storage', name: 'toggle()', file: 'components/ThemeToggle.tsx', code: "localStorage.setItem('portfolio-theme', next ? 'dark' : 'light');" },
-  { terms: 'search filter projects directory', name: 'ProjectDirectory()', file: 'components/ProjectDirectory.tsx', code: 'const matches = ordered.filter(' },
-  { terms: 'routes pages slug static generate projects', name: 'generateStaticParams()', file: 'app/projects/[slug]/page.tsx', code: 'return projects.map((project) => ({ slug: projectSlug(project) }));' },
-];
 const replay = [
   ['Start with a seed', 'The same starting point gives an investigation somewhere concrete to begin.'],
   ['Delay a message', 'Message delivery becomes part of the controlled event schedule.'],
@@ -28,10 +25,10 @@ export default function ProjectShowcase({ project, headline, area }: {
   const slug = project.study!;
   const [step, setStep] = useState(0);
   const [tile, setTile] = useState(0);
-  const [query, setQuery] = useState('theme');
+  const [query, setQuery] = useState('reciprocal rank fusion');
   const [castle, setCastle] = useState(false);
   const [architecture, setArchitecture] = useState(false);
-  const result = snippets.find(item => [item.terms, item.name, item.file, item.code].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+  const capture = captures.find(item => item.query === query) ?? captures[0];
 
   function experiment() {
     if (slug === 'zenith') return <>
@@ -42,9 +39,10 @@ export default function ProjectShowcase({ project, headline, area }: {
       <small>Pipeline walkthrough · Rust orchestration, Docker runtime, Caddy routing.</small>
     </>;
     if (slug === 'needle') return <>
-      <label className="experiment-search">Search a few portfolio source snippets<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try theme, filter or routes" /></label>
-      <div className="snippet-result" aria-live="polite">{result ? <><strong>{result.name}</strong><span>{result.file}</span><code>{result.code}</code></> : <p>No snippet found. Try “theme”, “filter” or “routes”.</p>}</div>
-      <small>Browser illustration using this portfolio’s source snippets.</small>
+      <label className="experiment-search">Explore an actual captured query<select value={query} onChange={event => setQuery(event.target.value)}>{captures.map(item => <option key={item.query}>{item.query}</option>)}</select></label>
+      <div className="snippet-result" aria-live="polite"><strong>{capture.result}</strong><pre>{capture.snippet}</pre></div>
+      <a className="text-link capture-link" href={capture.artifact}>Open this CLI capture</a>
+      <small>Recorded local searches · 52 files · hash-projection vectors.</small>
     </>;
     if (slug === 'tessera') return <>
       <div className="experiment-heading"><strong>One image. Smaller windows.</strong><span className="tile-count">Window {tile + 1} / 16</span></div>
@@ -86,6 +84,7 @@ export default function ProjectShowcase({ project, headline, area }: {
       </a>
       <div className="panel-content">
         <p className="eyebrow">{area}</p><h3>{headline}</h3><p>{project.summary}</p>
+        {projectEvidence[slug] && <a className="showcase-evidence-link" href={`/projects/${slug}/#evidence`}>{projectEvidence[slug].kind}<span>Inspect the artifact</span></a>}
         <div className={`project-experiment experiment-${slug}`} aria-label={`Explore an idea from ${project.title}`}>{experiment()}</div>
         <div className="panel-bottom"><span>{project.title}</span><a className="text-link" href={`/projects/${slug}/`}>Explore project</a></div>
       </div>

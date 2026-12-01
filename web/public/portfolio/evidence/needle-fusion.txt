@@ -1,0 +1,35 @@
+Needle CLI capture / 1 December 2026
+Existing local index: 52 files, 462 chunks, hash-projection embeddings.
+Command: needle search "reciprocal rank fusion" --limit 3 --no-color
+
+
+  3 results in 0.2ms  (BM25: 0.0ms  HNSW: 0.1ms  embed: 0.0ms  fuse: 0.0ms)
+
+ ❶ NEEDLE/src/query\fusion.rs:12:31  fn  [HYBRID]  0.0328
+ │ pub fn reciprocal_rank_fusion(
+ │     bm25_results: &[(u64, f32)],
+ │     hnsw_results: &[(u64, f32)],
+ │     rrf_k: usize,
+ │ ) -> Vec<(u64, f32)> {
+ │     let mut scores: HashMap<u64, f32> = HashMap::new();
+ │   ...
+
+ ❷ NEEDLE/src/cli\search.rs:12:134  fn  [HYBRID]  0.0264
+ │ 
+ │         println!(
+ │             " {} {}{}  {}  {}{}",
+ │             rank.bold(),
+ │             path_display.blue(),
+ │             line_range.dimmed(),
+ │   ...
+
+ ❸ NEEDLE/src/cli\serve\handlers_core.rs:341:393  fn  [HYBRID]  0.0235
+ │     let limit = req.limit.unwrap_or(10).min(30);
+ │     let code = req.code.clone();
+ │     let exclude_id = req.exclude_id;
+ │     let empty_timing = TimingJson { total_ms: 0.0, bm25_ms: 0.0, hnsw_ms: 0.0, embed_ms: 0.0, fusion_ms: 0.0 };
+ │ 
+ │     let user = resolve_user(&cookies, &headers).await;
+ │   ...
+
+  3 results  ·  index: 462 chunks across 52 files

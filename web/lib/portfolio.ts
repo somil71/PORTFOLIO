@@ -25,9 +25,9 @@ export interface Project {
 
 export const selectedProjectTitles = [
   'Needle',
+  'Zenith',
   'Tessera',
   'Crucible',
-  'Zenith',
   'CancerFusion AI',
   'GenMol',
   'Company Brain',
@@ -179,7 +179,7 @@ export const projects: Project[] = [
     categories: ['Web', 'Backend', 'AI & research'],
     stack: 'React, FastAPI, speech and translation APIs',
     summary:
-      'A team-built rural healthcare prototype covering appointments, patient records and multilingual consultations.',
+      'A rural healthcare prototype covering appointments, patient records and multilingual consultations.',
   },
   {
     title: 'The Feedback Engine',
@@ -354,15 +354,15 @@ export const studies: Record<string, Study> = {
     question:
       'What can different types of research data tell us when they are studied together?',
     approach:
-      'For our B.Tech major project at IILM University, we built a prototype that can accept clinical, RNA, pathology and radiology features. The completed survival studies examine the clinical and RNA inputs.',
+      'For my B.Tech major project at IILM University, I built a prototype that can accept clinical, RNA, pathology and radiology features. The completed survival studies examine the clinical and RNA inputs.',
     artifact:
       'The repository includes the research scope, evaluation reports and a React interface for exploring the prototype.',
   },
   genmol: {
     question:
-      'Can we reproduce a published molecular generation method and independently evaluate what it creates?',
+      'Can I reproduce a published molecular generation method and independently evaluate what it creates?',
     approach:
-      'For the minor project, we replicated a masked diffusion model and evaluated its generated structures for validity, uniqueness and novelty.',
+      'For my minor project, I replicated a masked diffusion model and evaluated its generated structures for validity, uniqueness and novelty.',
     artifact:
       'The project connects the model to an API and a React interface. Its documentation covers the training and evaluation work alongside the application.',
   },

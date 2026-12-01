@@ -8,11 +8,11 @@ export interface ProjectMedia {
 export const projectMedia: Record<string, ProjectMedia[]> = {
   needle: [
     {
-      src: '/portfolio/needle-interface.webp',
-      alt: 'Needle published homepage with its search interface and navigation',
+      src: '/portfolio/needle-search.webp',
+      alt: 'Needle local search returning its reciprocal rank fusion function',
       caption:
-        'Published homepage. The captured session has no repository indexed.',
-      source: 'https://needle-4kdk.onrender.com/',
+        'Local search capture, 1 December 2026. Existing index of 52 files and 462 chunks, using hash-projection vectors.',
+      source: '/portfolio/evidence/needle-fusion.txt',
     },
   ],
   cancerfusion: [

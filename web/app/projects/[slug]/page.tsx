@@ -11,6 +11,8 @@ import {
   studies,
 } from '../../../lib/portfolio';
 import { projectDetails } from '../../../lib/project-details';
+import ProjectEvidence from '../../../components/ProjectEvidence';
+import { projectEvidence } from '../../../lib/project-evidence';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -22,7 +24,9 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const project = projects.find((item) => projectSlug(item) === slug);
   return project
-    ? { title: `${project.title} — Somil Jha`, description: project.summary }
+    ? { title: `${project.title} — Somil Jha`, description: project.summary,
+        alternates: { canonical: `/projects/${slug}/` },
+        openGraph: { title: `${project.title} — Somil Jha`, description: project.summary, images: ['/portfolio/social-card.png'] } }
     : {};
 }
 
@@ -75,6 +79,7 @@ export default async function StudyPage({ params }: Props) {
             )}
           </div>
         </header>
+        <ProjectEvidence slug={slug} />
         <figure className="case-banner shell">
           <ProjectBanner project={project} />
           <figcaption>
@@ -90,6 +95,7 @@ export default async function StudyPage({ params }: Props) {
           <aside className="case-sidebar">
             <h2>Project at a glance</h2>
             <dl>
+              <div><dt>Implementation</dt><dd>Built independently by Somil Jha</dd></div>
               <div>
                 <dt>Area</dt>
                 <dd>{project.categories.join(' / ')}</dd>
@@ -119,6 +125,7 @@ export default async function StudyPage({ params }: Props) {
             )}
             <nav aria-label="On this project">
               <a href="#overview">Overview</a>
+              {projectEvidence[slug] && <a href="#evidence">Build evidence</a>}
               {detail && (
                 <>
                   <a href="#workflow">How it works</a>
@@ -133,7 +140,7 @@ export default async function StudyPage({ params }: Props) {
           </aside>
           <div className="case-narrative">
             <section id="overview" className="case-section">
-              <p className="eyebrow">The idea</p>
+              <p className="eyebrow">The problem</p>
               <h2>{detail?.introduction ?? project.title}</h2>
               {note && <p className="case-question">{note.question}</p>}
               {detail?.contribution && (
@@ -150,6 +157,7 @@ export default async function StudyPage({ params }: Props) {
               )}
 
               <p>{detail?.context ?? project.summary}</p>
+              {projectEvidence[slug] && <div className="owned-work"><h3>What I built</h3><ul>{projectEvidence[slug].built.map(item => <li key={item}>{item}</li>)}</ul></div>}
             </section>
             {media.length > 1 && (
               <section className="case-section case-gallery">
@@ -186,6 +194,7 @@ export default async function StudyPage({ params }: Props) {
                 <section id="engineering" className="case-section">
                   <p className="eyebrow">Inside the build</p>
                   <h2>The engineering choices.</h2>
+                  {projectEvidence[slug] && <div className="engineering-tradeoff"><h3>{projectEvidence[slug].decision}</h3><p>{projectEvidence[slug].tradeoff}</p></div>}
                   <div className="decision-list">
                     {detail.decisions.map(([title, text]) => (
                       <article key={title}>

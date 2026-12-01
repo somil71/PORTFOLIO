@@ -1,0 +1,32 @@
+GenMol source extract / 1 December 2026
+Source: ml-service/model/inference.py
+Scope: initial masked sequence construction; this is source evidence, not a new training/evaluation run.
+
+    tokenizer: SmilesTokenizer,
+    scaffold: Optional[str],
+    max_length: int,
+    batch_size: int,
+    device: torch.device,
+) -> torch.Tensor:
+    """
+    Build a (batch_size, max_length) tensor of initial masked token ids.
+    If a scaffold SMILES is provided, scaffold tokens are fixed; the rest are masked.
+    """
+    base = torch.full((batch_size, max_length), MASK_ID, dtype=torch.long, device=device)
+
+    if scaffold:
+        scaffold_ids = tokenizer.encode(
+            scaffold, add_special_tokens=False, max_length=max_length - 2
+        )
+        scaffold_tensor = torch.tensor(scaffold_ids, dtype=torch.long, device=device)
+        slen = len(scaffold_ids)
+        # Place BOS, scaffold tokens, leave rest masked, EOS at end
+        base[:, 0] = BOS_ID
+        base[:, 1 : 1 + slen] = scaffold_tensor
+        base[:, max_length - 1] = EOS_ID
+    else:
+        base[:, 0] = BOS_ID
+        base[:, max_length - 1] = EOS_ID
+
+    return base
+

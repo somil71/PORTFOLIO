@@ -1,0 +1,33 @@
+Needle CLI capture / 1 December 2026
+Existing local index: 52 files, 462 chunks, hash-projection embeddings.
+Command: needle search "storage" --limit 3 --no-color
+
+
+  3 results in 0.2ms  (BM25: 0.0ms  HNSW: 0.1ms  embed: 0.0ms  fuse: 0.0ms)
+
+ ❶ NEEDLE/src/cli\mcp\mod.rs:107:119  fn  [HYBRID]  0.0328
+ │     let bm25     = storage.load_bm25()?;
+ │     let hnsw     = storage.load_hnsw()?;
+ │     let chunks   = storage.load_chunks()?;
+ │     let graph    = storage.load_graph().unwrap_or_default();
+ │     let embedding = EmbeddingModel::new(config.embedding_dim)?;
+ │     Ok(Some((QueryEngine::new(bm25, hnsw, chunks, embedding), graph)))
+ │   ...
+
+ ❷ NEEDLE/src/cli\init.rs:37:61  fn  [HYBRID]  0.0315
+ │ 
+ │     let index_dir = Storage::default_index_dir();
+ │     let storage = Storage::new(index_dir)?;
+ │     Storage::save_config(&config)?;
+ │     Ok((valid_dirs, config, storage))
+ │ }
+
+ ❸ NEEDLE/src/cli\init.rs:192:249  fn  [HYBRID]  0.0315
+ │         vocab, config.hnsw_m, config.hnsw_ef_construction,
+ │     );
+ │     println!("  Model: hash-projection-{}", config.embedding_dim);
+ │     println!("  Stored at: {}", Storage::default_index_dir().display());
+ │     Ok(())
+ │ }
+
+  3 results  ·  index: 462 chunks across 52 files

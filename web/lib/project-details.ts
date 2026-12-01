@@ -311,13 +311,13 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
   cancerfusion: {
     contribution:
-      'Team major project spanning a model prototype, research evaluation and a case workspace.',
+      'I built the model prototype, research evaluation workflows, backend and React case workspace independently.',
     outcome:
       'A React research interface and source-linked clinical/RNA survival studies.',
     introduction:
       'A research workspace for bringing different kinds of oncology data into one experiment.',
     context:
-      'Developed as our B.Tech major project at IILM University under Dr. Gunjan Mittal Roy, CancerFusion connects model development with a usable research interface. The engineering problem includes validating feature inputs, keeping track of which data a case contains, and making saved comparisons reproducible.',
+      'Developed independently for my B.Tech major project at IILM University under Dr. Gunjan Mittal Roy, CancerFusion connects model development with a usable research interface. The engineering problem includes validating feature inputs, keeping track of which data a case contains, and making saved comparisons reproducible.',
     flow: [
       [
         'Prepare a research case',
@@ -360,13 +360,13 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
   genmol: {
     contribution:
-      'Team minor project covering a published model replication and the services around it.',
+      'I implemented the model replication, training and evaluation workflows, services and frontend independently.',
     outcome:
       'Training and evaluation records connected to an API and a molecule exploration interface.',
     introduction:
       'Rebuilding a molecular generation method, from the training loop to an application.',
     context:
-      'Our minor project replicates the masked diffusion approach described by Lee et al. The work spans representation, model training, chemical validation and the services needed to explore generated structures in a browser.',
+      'My minor project replicates the masked diffusion approach described by Lee et al. The work spans representation, model training, chemical validation and the services needed to explore generated structures in a browser.',
     flow: [
       [
         'Represent the molecule',

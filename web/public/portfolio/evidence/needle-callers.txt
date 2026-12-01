@@ -1,0 +1,35 @@
+Needle CLI capture / 1 December 2026
+Existing local index: 52 files, 462 chunks, hash-projection embeddings.
+Command: needle search "find callers" --limit 3 --no-color
+
+
+  3 results in 0.2ms  (BM25: 0.0ms  HNSW: 0.1ms  embed: 0.0ms  fuse: 0.0ms)
+
+ ❶ NEEDLE/src/cli\mcp\tools_graph.rs:8:34  fn  [HYBRID]  0.0328
+ │ pub(super) fn find_callers(args: &Value, graph: &CodeGraph) -> Result<String, String> {
+ │     let name = args["name"].as_str().unwrap_or("");
+ │     if name.is_empty() { return Err("name is required".into()); }
+ │ 
+ │     let targets: Vec<u32> = graph
+ │         .nodes.iter()
+ │   ...
+
+ ❷ NEEDLE/src/cli\mcp\mod.rs:407:525  fn  [HYBRID]  0.0318
+ │             "description": "Find all functions/methods that call the specified function (local index only). Returns caller names with file paths.",
+ │             "inputSchema": {
+ │                 "type": "object",
+ │                 "properties": { "name": { "type": "string", "description": "Function or method name to find callers of" } },
+ │                 "required": ["name"]
+ │             }
+ │   ...
+
+ ❸ NEEDLE/src/cli\mcp\mod.rs:225:241  fn  [HYBRID]  0.0317
+ │     match name {
+ │         "search_code" | "find_similar" | "get_stats" | "explain" | "get_security_scan" =>
+ │             dispatch_search_tools(name, args, local, cloud, llm).await,
+ │         "find_callers" | "find_callees" | "get_endpoints" | "get_file_structure"
+ │         | "get_god_nodes" | "get_communities" | "get_surprises" | "get_health_score"
+ │         | "blast_radius" =>
+ │   ...
+
+  3 results  ·  index: 462 chunks across 52 files

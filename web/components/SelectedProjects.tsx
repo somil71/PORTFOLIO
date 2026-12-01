@@ -2,14 +2,14 @@ import { projects } from '../lib/portfolio';
 import ProjectShowcase from './ProjectShowcase';
 
 const selections = [
-  ['ignite', 'Bringing a campus together.', 'Web & community'],
   ['needle', 'Find your way through any codebase.', 'Developer tools'],
   ['zenith', 'Your spare machine. Your own deployment platform.', 'Self-hosted infrastructure'],
   ['tessera', 'Big images. Small memory budgets.', 'AI infrastructure'],
-  ['echoes', 'A world, one stone at a time.', 'Games & environments'],
   ['crucible', 'Make the elusive bug repeatable.', 'Distributed systems'],
   ['cancerfusion', 'Bringing research into a workspace.', 'Major project'],
   ['genmol', 'Learning by rebuilding the research.', 'Academic research'],
+  ['ignite', 'Bringing a campus together.', 'Web & community'],
+  ['echoes', 'A world, one stone at a time.', 'Games & environments'],
 ];
 
 export default function SelectedProjects() {

@@ -1,0 +1,20 @@
+[
+  {
+    "query": "reciprocal rank fusion",
+    "result": "❶ NEEDLE/src/query\\fusion.rs:12:31  fn  [HYBRID]  0.0328",
+    "snippet": " │ pub fn reciprocal_rank_fusion(\n │     bm25_results: &[(u64, f32)],\n │     hnsw_results: &[(u64, f32)],\n │     rrf_k: usize,\n │ ) -> Vec<(u64, f32)> {\n │     let mut scores: HashMap<u64, f32> = HashMap::new();",
+    "artifact": "/portfolio/evidence/needle-fusion.txt"
+  },
+  {
+    "query": "storage",
+    "result": "❶ NEEDLE/src/cli\\mcp\\mod.rs:107:119  fn  [HYBRID]  0.0328",
+    "snippet": " │     let bm25     = storage.load_bm25()?;\n │     let hnsw     = storage.load_hnsw()?;\n │     let chunks   = storage.load_chunks()?;\n │     let graph    = storage.load_graph().unwrap_or_default();\n │     let embedding = EmbeddingModel::new(config.embedding_dim)?;\n │     Ok(Some((QueryEngine::new(bm25, hnsw, chunks, embedding), graph)))",
+    "artifact": "/portfolio/evidence/needle-storage.txt"
+  },
+  {
+    "query": "find callers",
+    "result": "❶ NEEDLE/src/cli\\mcp\\tools_graph.rs:8:34  fn  [HYBRID]  0.0328",
+    "snippet": " │ pub(super) fn find_callers(args: &Value, graph: &CodeGraph) -> Result<String, String> {\n │     let name = args[\"name\"].as_str().unwrap_or(\"\");\n │     if name.is_empty() { return Err(\"name is required\".into()); }\n │ \n │     let targets: Vec<u32> = graph\n │         .nodes.iter()",
+    "artifact": "/portfolio/evidence/needle-callers.txt"
+  }
+]
