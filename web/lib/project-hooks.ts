@@ -1,4 +1,7 @@
 export const projectHooks: Record<string, [string, string]> = {
+  zenith: ['Can a spare machine become a deployment platform?', 'A Rust daemon coordinates Docker builds, application containers and Caddy routes. The dashboard follows progress through REST and WebSocket updates.'],
+  'phishguard-ai': ['Why did the model flag this URL?', 'The interface pairs the classification with features and SHAP explanations so someone can inspect the assessment.'],
+  'the-feedback-engine': ['Can organizers define their own feedback forms?', 'Form definitions and submissions are modeled in the backend, with Express APIs and persistence through Prisma.'],
   needle: ['How does search stay local?', 'Tree-sitter, lexical search and similarity search work against a local code index. The desktop app and MCP clients can use the same engine.'],
   tessera: ['What if the image exceeds memory?', 'Tile planning makes the memory budget part of the execution plan, rather than assuming the full raster will fit.'],
   crucible: ['Can a failure happen the same way twice?', 'A recorded seed, virtual time and controlled message delivery make the event schedule something an engineer can replay.'],

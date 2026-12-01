@@ -10,6 +10,24 @@ interface ProjectDetail {
 }
 
 export const projectDetails: Record<string, ProjectDetail> = {
+  zenith: {
+    contribution: 'Self-hosted deployment tooling across a Rust daemon, container workflow and web dashboard.',
+    outcome: 'A deployment pipeline connecting Git or local source to a running Docker application, proxy route and public HTTPS URL.',
+    introduction: 'Turning a spare machine into a deployment platform you control.',
+    context: 'Zenith combines a Rust and Axum daemon with a Next.js dashboard. The daemon controls Docker builds and application containers, updates Caddy reverse-proxy routes, and provisions Cloudflare Quick Tunnels for public access.',
+    flow: [
+      ['Choose the source', 'Point the deployment at a Git repository or a local application directory.'],
+      ['Build and start', 'Use an existing Dockerfile or detect the project type, build its image and start the application container.'],
+      ['Route and publish', 'Update the Caddy route and expose the application through a public HTTPS tunnel while the dashboard follows deployment progress.'],
+    ],
+    decisions: [
+      ['Separate the control plane from the interface', 'The Rust daemon owns orchestration. The dashboard communicates through a typed REST and WebSocket client, keeping deployment control independent of presentation.'],
+      ['Make the lifecycle explicit', 'Queued, Building, Starting, Switching and Live states give the dashboard a concrete deployment lifecycle. Failures have their own state.'],
+      ['Reuse container and proxy APIs', 'Docker supplies the build and runtime boundary. Caddy routes are updated through its admin API rather than being hard-coded into the frontend.'],
+    ],
+    scope: 'A self-hosted platform documented for a machine running Docker, with Caddy routing and Cloudflare Quick Tunnels. Running the complete system requires those host services. The portfolio banner illustrates the documented pipeline.',
+    resources: [['Project overview and setup', 'README.md'], ['Architecture and deployment state machine', 'docs/ARCHITECTURE.md'], ['Deployment guide', 'docs/DEPLOYMENT.md']],
+  },
   'company-brain': {
     contribution:
       'Full-stack document workflows, workspace access and retrieval integration.',

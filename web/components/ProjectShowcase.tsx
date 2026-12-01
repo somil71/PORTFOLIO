@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { Project } from '../lib/portfolio';
 import ProjectBanner from './ProjectBanner';
+import ZenithBanner, { deploymentStages } from './ZenithBanner';
 
 const snippets = [
   { terms: 'theme dark light toggle storage', name: 'toggle()', file: 'components/ThemeToggle.tsx', code: "localStorage.setItem('portfolio-theme', next ? 'dark' : 'light');" },
@@ -33,6 +34,13 @@ export default function ProjectShowcase({ project, headline, area }: {
   const result = snippets.find(item => [item.terms, item.name, item.file, item.code].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
 
   function experiment() {
+    if (slug === 'zenith') return <>
+      <div className="experiment-heading"><strong>Follow a deployment from source to URL.</strong><span>{deploymentStages[step][0]}</span></div>
+      <div className="deployment-progress" aria-hidden="true">{deploymentStages.map(([name], index) => <i className={index <= step ? 'deployment-stage-reached' : ''} key={name} />)}</div>
+      <p aria-live="polite">{deploymentStages[step][1]}</p>
+      <button type="button" onClick={() => setStep(value => (value + 1) % deploymentStages.length)}>{step === deploymentStages.length - 1 ? 'Follow another deployment' : 'Next deployment stage'}</button>
+      <small>Pipeline walkthrough · Rust orchestration, Docker runtime, Caddy routing.</small>
+    </>;
     if (slug === 'needle') return <>
       <label className="experiment-search">Search a few portfolio source snippets<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try theme, filter or routes" /></label>
       <div className="snippet-result" aria-live="polite">{result ? <><strong>{result.name}</strong><span>{result.file}</span><code>{result.code}</code></> : <p>No snippet found. Try “theme”, “filter” or “routes”.</p>}</div>
@@ -72,7 +80,7 @@ export default function ProjectShowcase({ project, headline, area }: {
   return (
     <article className={`project-panel panel-${slug}`}>
       <a className="panel-visual" href={`/projects/${slug}/`} aria-label={`Explore ${project.title}`}>
-        {slug === 'echoes' && castle ? <div className="cover evidence-cover evidence-echoes"><img src="/portfolio/echoes-castle.webp" alt="Exterior architecture of the modular castle environment" width="1000" height="563" loading="lazy" /></div> : <ProjectBanner project={project} />}
+        {slug === 'zenith' ? <ZenithBanner stage={step} /> : slug === 'echoes' && castle ? <div className="cover evidence-cover evidence-echoes"><img src="/portfolio/echoes-castle.webp" alt="Exterior architecture of the modular castle environment" width="1000" height="563" loading="lazy" /></div> : <ProjectBanner project={project} />}
         {slug === 'tessera' && <div className="raster-window-grid" aria-hidden="true">{Array.from({length: 16}, (_, index) => <span key={index} className={tile === index ? 'window-active' : ''} />)}</div>}
         <span className="visual-project-label">{project.title}</span>
       </a>

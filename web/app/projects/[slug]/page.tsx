@@ -35,12 +35,10 @@ export default async function StudyPage({ params }: Props) {
   const media = projectMedia[slug] ?? [];
   const liveUrl = liveProjects[slug];
   const related = projects
-    .filter(
-      (item) =>
-        item !== project &&
-        item.categories.some((category) =>
-          project.categories.includes(category),
-        ),
+    .filter((item) => item !== project)
+    .sort((left, right) =>
+      Number(right.categories.some((category) => project.categories.includes(category))) -
+      Number(left.categories.some((category) => project.categories.includes(category))),
     )
     .slice(0, 3);
   const tools = project.stack.split(',').map((tool) => tool.trim());

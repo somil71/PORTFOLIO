@@ -27,9 +27,12 @@ export const selectedProjectTitles = [
   'Needle',
   'Tessera',
   'Crucible',
+  'Zenith',
   'CancerFusion AI',
   'GenMol',
   'Company Brain',
+  'PhishGuard-AI',
+  'The Feedback Engine',
   'OrderIt',
   'FairPay',
   'NIRMAAN',
@@ -140,13 +143,6 @@ export const projects: Project[] = [
       'A Smart India Hackathon project that turns cryptocurrency transfers into a visual trail for investigators.',
   },
   {
-    title: 'Mosaic',
-    categories: ['Web', 'Google'],
-    stack: 'React, Firebase Auth, Firestore',
-    summary:
-      'A cultural festival hub for discovering performances, booking tickets and managing attendee profiles.',
-  },
-  {
     title: 'OrderIt',
     repo: 'WSL_INTERNSHIP',
     categories: ['Web', 'Backend'],
@@ -178,28 +174,12 @@ export const projects: Project[] = [
       'A real-time ride-booking prototype that pairs live trip updates with addresses and routes on a map.',
   },
   {
-    title: 'Mr. Watt 2.0',
-    repo: 'chatbot',
-    categories: ['AI & research', 'Backend', 'Google'],
-    stack: 'FastAPI, Redis, Gemini Vision',
-    summary:
-      'A support assistant for electricity billing questions in English, Hindi and Hinglish.',
-  },
-  {
     title: 'Innoveda',
     repo: 'INNOVEDA',
     categories: ['Web', 'Backend', 'AI & research'],
     stack: 'React, FastAPI, speech and translation APIs',
     summary:
       'A team-built rural healthcare prototype covering appointments, patient records and multilingual consultations.',
-  },
-  {
-    title: 'Client Portfolio',
-    repo: 'client_port',
-    categories: ['Web', 'Google'],
-    stack: 'React, TypeScript, Firebase, Framer Motion',
-    summary:
-      'A creative portfolio that brings a client’s projects, showreel and contact form into one responsive site.',
   },
   {
     title: 'The Feedback Engine',
@@ -250,19 +230,12 @@ export const projects: Project[] = [
   },
   {
     title: 'Zenith',
+    study: 'zenith',
     repo: 'ZENITH',
     categories: ['Backend', 'Systems'],
-    stack: 'Docker, self-hosting',
+    stack: 'Rust, Axum, Docker, Next.js, Caddy',
     summary:
-      'Turns a spare machine into a place to build and run applications from a Git repository.',
-  },
-  {
-    title: 'Cloud Visitor Counter',
-    repo: 'visitor-counter-k8s-clou',
-    categories: ['Backend'],
-    stack: 'Flask, Redis, Docker, Kubernetes',
-    summary:
-      'A small web service used to study container deployment, autoscaling and failover.',
+      'A self-hosted deployment platform that builds applications from Git or a local folder, runs them in Docker and connects them to public HTTPS URLs.',
   },
   {
     title: 'Acuity-AI',
@@ -289,29 +262,6 @@ export const projects: Project[] = [
       'Flags suspicious URLs and shows which features influenced the model’s assessment.',
   },
   {
-    title: 'Job Search Assistant',
-    categories: ['Backend', 'Google'],
-    stack: 'FastAPI, Google Calendar, Redis, PostgreSQL',
-    summary:
-      'Organizes job discovery, replies, interview invitations and follow-ups in one workflow.',
-  },
-  {
-    title: 'Campus Lab Equipment',
-    repo: 'Campus-Lab-Equipment-Borrowing-System',
-    categories: ['Systems'],
-    stack: 'C++, object-oriented programming',
-    summary:
-      'An equipment borrowing system for tracking the relationship between students, items and loans.',
-  },
-  {
-    title: 'AlgoTrader India',
-    repo: 'algotrader',
-    categories: ['Backend'],
-    stack: 'Market data, paper trading',
-    summary:
-      'A market-monitoring project with simulated trades and a human approval step.',
-  },
-  {
     title: 'Listing Aggregator',
     repo: 'listing-aggregator',
     categories: ['Web', 'Backend'],
@@ -320,151 +270,12 @@ export const projects: Project[] = [
       'Organizes real-estate listings from group messages into structured records for a dashboard.',
   },
   {
-    title: 'Sentinel Auditor',
-    repo: 'AGEIS_AST',
-    categories: ['Systems'],
-    stack: 'Semantic search, call graphs',
-    summary:
-      'Indexes a codebase locally to help developers explore relationships and review policy findings.',
-  },
-  {
-    title: 'Doctor Appointment System',
-    repo: 'SIH-PROJECT2',
-    categories: ['Web', 'Backend'],
-    stack: 'Full-stack web development',
-    summary:
-      'A booking application for finding practitioners by specialty and selecting an available appointment.',
-  },
-  {
-    title: 'Shoe Storefront',
-    repo: 'shoe-website',
-    categories: ['Web'],
-    stack: 'Frontend development',
-    summary:
-      'A footwear storefront exploring product presentation and shopping layouts.',
-  },
-  {
-    title: 'Rock Paper Scissors',
-    repo: 'rock-paper-scissors',
-    categories: ['Games', 'Web'],
-    stack: 'Browser game',
-    summary:
-      'A browser version of the hand game, built around player choices and round outcomes.',
-  },
-  {
-    title: 'Currency Exchange',
-    repo: 'currency-exchange',
-    categories: ['Web'],
-    stack: 'Frontend development',
-    summary: 'A small web project for converting between currencies.',
-  },
-  {
-    title: 'Crucible-Emu',
-    repo: 'Crucible/tree/main/crates/crucible-emu',
-    categories: ['Systems'],
-    stack: 'Rust, x86-64',
-    summary:
-      'The CPU interpreter inside Crucible that steps through a program’s instructions in a controlled environment.',
-  },
-  {
     title: 'Student Welfare Portal',
     repo: 'DSW',
     categories: ['Web'],
     stack: 'Next.js, React',
     summary:
       'A campus portal bringing announcements, an event calendar and a directory of student clubs together.',
-  },
-  {
-    title: 'DevPath',
-    repo: 'DEVPATH',
-    categories: ['Web'],
-    stack: 'Frontend development',
-    summary: 'A study tracker for organizing learning progress.',
-  },
-  {
-    title: 'Institute for Digital Risk',
-    repo: 'idr-website',
-    categories: ['Web'],
-    stack: 'HTML, CSS, JavaScript',
-    summary:
-      'An informational website for presenting the institute and its work.',
-  },
-  {
-    title: 'AI Fact-Checker',
-    repo: 'ai-fact-check-2',
-    categories: ['Web', 'AI & research'],
-    stack: 'Full-stack web development',
-    summary: 'A web application for submitting claims for automated review.',
-  },
-  {
-    title: 'AI Consistency Auditor',
-    repo: 'AI-auditor',
-    categories: ['AI & research', 'Backend'],
-    stack: 'Rule-based auditing',
-    summary:
-      'Reviews data and model workflows for inconsistent behavior using a set of explicit rules.',
-  },
-  {
-    title: 'Certificate Verification',
-    repo: 'certificate_detection',
-    categories: ['AI & research', 'Web'],
-    stack: 'Flask, OCR, image analysis',
-    summary:
-      'Examines uploaded certificate images and PDFs for text discrepancies and signs of image edits.',
-  },
-  {
-    title: 'Résumé Analyzer',
-    repo: 'RESUME_ANALYSIS',
-    categories: ['AI & research', 'Web'],
-    stack: 'Python, language models',
-    summary:
-      'Compares the contents of a résumé with a job description and presents the findings in a report.',
-  },
-  {
-    title: 'Attendance Tracker',
-    repo: 'face-detection',
-    categories: ['AI & research', 'Web'],
-    stack: 'Next.js, OpenCV, Python',
-    summary:
-      'An attendance prototype exploring face recognition in a browser and a desktop application.',
-  },
-  {
-    title: 'Digital Burnout Score',
-    repo: 'digital-burnout-score-ai',
-    categories: ['Web'],
-    stack: 'JavaScript, dashboards',
-    summary:
-      'A self-reflection questionnaire with a dashboard and a history view.',
-  },
-  {
-    title: 'Crypto Trading CLI',
-    repo: 'trading_bot',
-    categories: ['Blockchain', 'Backend'],
-    stack: 'Python, REST, Binance testnet',
-    summary:
-      'A command-line project for placing different types of orders on the Binance futures test network.',
-  },
-  {
-    title: 'AYUSH Registration',
-    repo: 'Hacathon',
-    categories: ['Web'],
-    stack: 'HTML, CSS',
-    summary: 'A registration page prototype built as a frontend exercise.',
-  },
-  {
-    title: 'Amazon Storefront Study',
-    repo: 'amazon-clone',
-    categories: ['Web'],
-    stack: 'Frontend development',
-    summary: 'A layout study recreating elements of an online storefront.',
-  },
-  {
-    title: 'YouTube Layout Study',
-    repo: 'youtube-html-css',
-    categories: ['Web'],
-    stack: 'HTML, CSS',
-    summary:
-      'A frontend exercise in arranging a video library and its navigation.',
   },
   {
     title: 'Moksh Sanskar Foundation',
@@ -489,35 +300,6 @@ export const projects: Project[] = [
     stack: 'Next.js',
     summary:
       'A client portfolio built around a creative professional’s project collection.',
-  },
-  {
-    title: 'Task List',
-    repo: 'todoss',
-    categories: ['Web'],
-    stack: 'Frontend development',
-    summary: 'A small task-list application for keeping track of things to do.',
-  },
-  {
-    title: 'Python Programming Lab',
-    repo: 'PLAB',
-    categories: ['Systems'],
-    stack: 'Python',
-    summary:
-      'Course exercises exploring list operations, sorting and matrix manipulation.',
-  },
-  {
-    title: 'Java Programming',
-    repo: 'Java',
-    categories: ['Systems'],
-    stack: 'Java',
-    summary: 'A collection of Java exercises and programming practice.',
-  },
-  {
-    title: 'Algorithm Practice',
-    repo: 'LEETCODE',
-    categories: ['Systems'],
-    stack: 'Algorithms, data structures',
-    summary: 'A collection of solutions to programming problems.',
   },
 ];
 

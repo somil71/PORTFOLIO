@@ -141,8 +141,8 @@ export default function ProjectDirectory() {
             }}
           >
             {expanded
-              ? 'Close archive'
-              : `Explore the archive (${projects.length - selected.length} more projects)`}
+              ? 'Show selected projects'
+              : `More projects (${projects.length - selected.length})`}
           </button>
         )}
         <a className="text-link" href={`${github}?tab=repositories`}>

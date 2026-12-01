@@ -1,6 +1,6 @@
 # Somil Jha — Personal Portfolio
 
-The Next.js site in `web/` introduces Somil and brings together his software projects, academic research, skills and community work. The homepage features Needle, IGNITE Techfest and Echoes of the Forgotten. Visitors can search the wider directory by name or technology.
+The Next.js site in `web/` introduces Somil and brings together his software projects, academic research, skills and community work. The homepage features Needle, Zenith, IGNITE Techfest and Echoes of the Forgotten. Visitors can search the wider directory by name or technology.
 
 - [Homepage and events](web/app/page.tsx)
 - [Project directory content and case studies](web/lib/portfolio.ts)

@@ -4,6 +4,7 @@ import ProjectShowcase from './ProjectShowcase';
 const selections = [
   ['ignite', 'Bringing a campus together.', 'Web & community'],
   ['needle', 'Find your way through any codebase.', 'Developer tools'],
+  ['zenith', 'Your spare machine. Your own deployment platform.', 'Self-hosted infrastructure'],
   ['tessera', 'Big images. Small memory budgets.', 'AI infrastructure'],
   ['echoes', 'A world, one stone at a time.', 'Games & environments'],
   ['crucible', 'Make the elusive bug repeatable.', 'Distributed systems'],

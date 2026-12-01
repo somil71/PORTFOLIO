@@ -2,6 +2,7 @@ import { projectSlug, type Project } from '../lib/portfolio';
 import ProjectCover from './ProjectCover';
 import { projectMedia } from '../lib/project-media';
 import ProjectArtwork, { artworkTheme } from './ProjectArtwork';
+import ZenithBanner from './ZenithBanner';
 
 const illustrated = [
   'ignite',
@@ -14,6 +15,7 @@ const illustrated = [
 
 export default function ProjectBanner({ project }: { project: Project }) {
   const slug = projectSlug(project);
+  if (slug === 'zenith') return <ZenithBanner />;
   const media = projectMedia[slug]?.[0];
   if (media)
     return (
